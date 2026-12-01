@@ -40,6 +40,16 @@ export function addDays(date: CalendarDate, days: number): CalendarDate {
 }
 
 /**
+ * Berechnet die Anzahl der Tage zwischen zwei Kalenderdaten.
+ * @param from Startdatum
+ * @param to Zieldatum
+ * @returns Tage von "from" bis "to" (negativ, wenn "to" davor liegt)
+ */
+export function daysBetween(from: CalendarDate, to: CalendarDate): number {
+  return Math.round((toUtcDate(to).getTime() - toUtcDate(from).getTime()) / 86_400_000);
+}
+
+/**
  * Ermittelt den Wochentag eines Kalenderdatums.
  * @param date Kalenderdatum
  * @returns Wochentag, z. B. "mon"

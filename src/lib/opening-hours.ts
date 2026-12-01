@@ -2,8 +2,8 @@
 // Gesetzliche Feiertage in Baden-Württemberg gelten als Schließtage.
 // Sondertage (z. B. Heiligabend) übernehmen die Öffnungszeiten eines anderen Wochentags.
 
-import { specialDays } from '../config/special-days';
-import { addDays, formatShortDate, getWeekday, toIsoDate, type CalendarDate } from './calendar-date';
+import { specialDays, type SpecialDayRule } from '../config/special-days';
+import { addDays, daysBetween, formatShortDate, getWeekday, toIsoDate, type CalendarDate } from './calendar-date';
 import { dayLabels, isOpeningDay, type AnyDayKey, type DayKey } from './days';
 import { formatMinutes, timeToMinutes, type BerlinMoment } from './berlin-time';
 import { getHoliday } from './holidays';
@@ -230,18 +230,41 @@ export function describeShopStatus(status: ShopStatus): string {
 }
 
 /**
- * Beschreibt die Sondertage für die Anzeige bei den Öffnungszeiten.
- * @returns Text, z. B. "Heiligabend (24.12.) und Silvester (31.12.): wie samstags"
- *          oder undefined, wenn keine Sondertage gepflegt sind
+ * Liefert die Sondertage, die ab heute innerhalb der angegebenen Anzahl Tage liegen
+ * und an denen tatsächlich die abweichenden Zeiten gelten (nicht an Sonn- oder Feiertagen).
+ * @param today Heutiges Datum
+ * @param daysAhead Vorlauf in Tagen; heute zählt mit
+ * @returns Anstehende Sondertage, nach Datum sortiert
  */
-export function describeSpecialDays(): string | undefined {
-  if (specialDays.length === 0) {
+export function getUpcomingSpecialDays(today: CalendarDate, daysAhead: number): SpecialDayRule[] {
+  return specialDays
+    .map((rule) => {
+      // Nächstes Vorkommen: dieses Jahr, oder nächstes Jahr, falls schon vorbei.
+      let date: CalendarDate = { year: today.year, month: rule.month, day: rule.day };
+      if (daysBetween(today, date) < 0) {
+        date = { ...date, year: today.year + 1 };
+      }
+      return { rule, date, offset: daysBetween(today, date) };
+    })
+    .filter(({ date, offset }) => offset <= daysAhead && getDayRule(date).specialDay !== undefined)
+    .sort((first, second) => first.offset - second.offset)
+    .map(({ rule }) => rule);
+}
+
+/**
+ * Beschreibt Sondertage für die Anzeige bei den Öffnungszeiten.
+ * @param rules Anzuzeigende Sondertage
+ * @returns Text, z. B. "Heiligabend (24.12.) und Silvester (31.12.): wie samstags"
+ *          oder undefined, wenn keine Sondertage übergeben wurden
+ */
+export function describeSpecialDays(rules: readonly SpecialDayRule[]): string | undefined {
+  if (rules.length === 0) {
     return undefined;
   }
 
   // Sondertage nach geltendem Wochentag gruppieren, z. B. alle "wie samstags".
   const groups = new Map<DayKey, string[]>();
-  for (const rule of specialDays) {
+  for (const rule of rules) {
     const names = groups.get(rule.hoursLike) ?? [];
     names.push(`${rule.name} (${rule.day}.${rule.month}.)`);
     groups.set(rule.hoursLike, names);

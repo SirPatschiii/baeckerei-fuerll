@@ -110,7 +110,7 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 ## 2026-12-01 – Sondertage: Heiligabend und Silvester wie samstags
 
-**Entscheidung:** An Heiligabend (24.12.) und Silvester (31.12.) gelten in beiden Filialen die Samstags-Öffnungszeiten (Vorgabe des Entwicklers). Gepflegt in `src/config/special-days.ts` (`hoursLike`). Rangfolge pro Datum: gesetzlicher Feiertag (geschlossen) vor Sondertag vor regulärem Wochentag (`getDayRule`). Fällt ein Sondertag auf einen Sonntag, bleibt geschlossen. Der Öffnungsstatus nennt den Sondertag, z. B. „Geöffnet bis 12:00 Uhr (Heiligabend)“; die Filialkarten zeigen einen Hinweis unter den Öffnungszeiten.
+**Entscheidung:** An Heiligabend (24.12.) und Silvester (31.12.) gelten in beiden Filialen die Samstags-Öffnungszeiten (Vorgabe des Entwicklers). Gepflegt in `src/config/special-days.ts` (`hoursLike`). Rangfolge pro Datum: gesetzlicher Feiertag (geschlossen) vor Sondertag vor regulärem Wochentag (`getDayRule`). Fällt ein Sondertag auf einen Sonntag, bleibt geschlossen. Der Öffnungsstatus nennt den Sondertag, z. B. „Geöffnet bis 12:00 Uhr (Heiligabend)“; die Filialkarten zeigen einen Hinweis unter den Öffnungszeiten – aber nur, wenn ein Sondertag in den nächsten 4 Wochen liegt (`specialDayNoticeDaysAhead = 28`, berechnet im Browser). Ohne JavaScript bleibt der Hinweis ausgeblendet; der Live-Status ist dann ohnehin nicht verfügbar.
 
 **Annahmen, offen:** Ob bei Heiligabend/Silvester am Sonntag doch geöffnet ist, und ob der Brotkalender an diesen Tagen dem Wochentag oder dem Samstag folgt („Heute im Regal“ zeigt derzeit das Angebot des tatsächlichen Wochentags).
 

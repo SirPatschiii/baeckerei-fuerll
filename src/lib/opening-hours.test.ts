@@ -10,6 +10,7 @@ import {
   findNextOpeningDate,
   getDayRule,
   getShopStatus,
+  getUpcomingSpecialDays,
   isOpeningDate,
   type OpeningPeriod,
 } from './opening-hours';
@@ -106,8 +107,42 @@ describe('Sondertage (Heiligabend und Silvester wie samstags)', () => {
     expect(isOpeningDate({ year: 2028, month: 12, day: 24 })).toBe(false);
   });
 
-  it('beschreibt die Sondertage für die Anzeige', () => {
-    expect(describeSpecialDays()).toBe('Heiligabend (24.12.) und Silvester (31.12.): wie samstags');
+});
+
+describe('Hinweis auf Sondertage (4 Wochen Vorlauf)', () => {
+  /**
+   * Liefert den Hinweistext, wie er an einem bestimmten Datum angezeigt würde.
+   * @param date Heutiges Datum
+   * @returns Hinweistext oder undefined, wenn kein Hinweis erscheint
+   */
+  function noticeOn(date: CalendarDate): string | undefined {
+    return describeSpecialDays(getUpcomingSpecialDays(date, 28));
+  }
+
+  it('erscheint nicht früher als 4 Wochen vor Heiligabend', () => {
+    expect(noticeOn({ year: 2026, month: 7, day: 1 })).toBeUndefined();
+    expect(noticeOn({ year: 2026, month: 11, day: 25 })).toBeUndefined();
+  });
+
+  it('erscheint genau 4 Wochen vorher, zunächst nur für Heiligabend', () => {
+    expect(noticeOn({ year: 2026, month: 11, day: 26 })).toBe('Heiligabend (24.12.): wie samstags');
+  });
+
+  it('nennt beide Tage, sobald auch Silvester in Reichweite ist', () => {
+    expect(noticeOn({ year: 2026, month: 12, day: 4 })).toBe(
+      'Heiligabend (24.12.) und Silvester (31.12.): wie samstags',
+    );
+  });
+
+  it('nennt nach Heiligabend nur noch Silvester und verschwindet an Neujahr', () => {
+    expect(noticeOn({ year: 2026, month: 12, day: 25 })).toBe('Silvester (31.12.): wie samstags');
+    expect(noticeOn({ year: 2026, month: 12, day: 31 })).toBe('Silvester (31.12.): wie samstags');
+    expect(noticeOn({ year: 2027, month: 1, day: 1 })).toBeUndefined();
+  });
+
+  it('entfällt, wenn die Sondertage auf einen Sonntag fallen', () => {
+    // 2028 fallen Heiligabend und Silvester auf einen Sonntag.
+    expect(noticeOn({ year: 2028, month: 12, day: 1 })).toBeUndefined();
   });
 });
 
