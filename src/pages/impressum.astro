@@ -1,0 +1,48 @@
+---
+// Impressum mit den Pflichtangaben nach § 5 DDG, übernommen von der bisherigen Website.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const { legal } = site;
+---
+
+<BaseLayout title="Impressum" description="Impressum der Bäckerei-Konditorei Reinhard Fürll, Hüffenhardt.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Impressum</h1>
+
+      <h2>Angaben gemäß § 5 DDG</h2>
+      <p>
+        {legal.company}<br />
+        {legal.street}<br />
+        {legal.postcode} {legal.town}
+      </p>
+      <p>Vertreten durch: {legal.representative}</p>
+
+      <h2>Kontakt</h2>
+      <p>
+        Telefon: <a href={`tel:${legal.phone.replace(/\s/g, '')}`}>{legal.phone}</a><br />
+        E-Mail: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+      </p>
+
+      <h2>Umsatzsteuer-ID</h2>
+      <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: {legal.vatId}</p>
+
+      <h2>Berufsrechtliche Angaben</h2>
+      <p>
+        Berufsbezeichnung: Bäckermeister, verliehen in der Bundesrepublik Deutschland<br />
+        Zuständige Kammer: {legal.chamber}<br />
+        Berufsrechtliche Regelungen: Bäckermeisterverordnung vom 28.02.1997
+      </p>
+
+      <h2>Verbraucherstreitbeilegung</h2>
+      <p>Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+      <h2>Haftung für Links</h2>
+      <p>
+        Unsere Website enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Für
+        die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber verantwortlich.
+      </p>
+    </div>
+  </section>
+</BaseLayout>

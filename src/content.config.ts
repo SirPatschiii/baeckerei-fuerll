@@ -1,7 +1,8 @@
-import { defineCollection } from 'astro:content';
+import { defineCollection, reference } from 'astro:content';
 import { file, glob } from 'astro/loaders';
 import { z } from 'astro/zod';
 import { dayKeys } from './lib/days';
+import { productCategories, productTags } from './lib/products';
 
 // Wochentage, an denen die Bäckerei backt (sonntags geschlossen).
 const dayKey = z.enum(dayKeys);
@@ -71,4 +72,23 @@ const news = defineCollection({
   }),
 });
 
-export const collections = { shops, breadCalendar, news };
+// Sortiment: ausgewählte Backwaren mit Beschreibung, eine Markdown-Datei pro Produkt.
+// Backtage kommen aus dem Brotkalender (calendar), damit sie nur an einer Stelle gepflegt werden.
+const products = defineCollection({
+  loader: glob({ pattern: '**/*.md', base: './src/content/products' }),
+  schema: z
+    .object({
+      name: z.string(),
+      category: z.enum(productCategories),
+      summary: z.string(),
+      tags: z.array(z.enum(productTags)).default([]),
+      calendar: z.array(reference('breadCalendar')).default([]),
+      availability: z.string().optional(),
+      isNew: z.boolean().default(false),
+    })
+    .refine((product) => product.calendar.length > 0 || product.availability, {
+      message: 'Entweder "calendar" (Backtage) oder "availability" (z. B. "nur auf Bestellung") angeben',
+    }),
+});
+
+export const collections = { shops, breadCalendar, news, products };

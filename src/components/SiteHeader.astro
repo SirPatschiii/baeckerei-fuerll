@@ -1,18 +1,23 @@
 ---
-// Kopfzeile mit Wortmarke und Hauptnavigation. Kommt ohne JavaScript aus:
-// Auf schmalen Bildschirmen scrollt die Navigation horizontal.
+// Kopfzeile mit Wortmarke und Hauptnavigation.
+// Auf schmalen Bildschirmen klappt die Navigation über eine Menü-Schaltfläche auf.
+// Ohne JavaScript bleibt die Navigation immer sichtbar (die Schaltfläche wird dann nicht angezeigt).
 import { navigation, site } from '../config/site';
 
 const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
 ---
 
-<header class="site-header">
+<header class="site-header" data-site-header>
   <div class="container site-header__inner">
     <a class="wordmark" href="/" aria-label={`${site.name} – zur Startseite`}>
       <span class="wordmark__small">Bäckerei · Konditorei</span>
       <span class="wordmark__name">Fürll</span>
     </a>
-    <nav aria-label="Hauptnavigation">
+    <button class="menu-button" type="button" aria-expanded="false" aria-controls="hauptnavigation" hidden data-menu-button>
+      <span class="menu-button__icon" aria-hidden="true"></span>
+      Menü
+    </button>
+    <nav id="hauptnavigation" aria-label="Hauptnavigation">
       <ul class="nav">
         {
           navigation.map((item) => (
@@ -28,12 +33,40 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
   </div>
 </header>
 
+<script>
+  /**
+   * Aktiviert die Menü-Schaltfläche für schmale Bildschirme.
+   * Ein Klick auf einen Menüpunkt schließt das Menü wieder (wichtig für Sprungmarken wie /#filialen).
+   */
+  function initMenu(): void {
+    const header = document.querySelector<HTMLElement>('[data-site-header]');
+    const button = header?.querySelector<HTMLButtonElement>('[data-menu-button]');
+    if (!header || !button) {
+      return;
+    }
+
+    header.classList.add('has-menu');
+    button.hidden = false;
+
+    button.addEventListener('click', () => {
+      const isOpen = button.getAttribute('aria-expanded') === 'true';
+      button.setAttribute('aria-expanded', String(!isOpen));
+    });
+
+    header.querySelectorAll('nav a').forEach((link) => {
+      link.addEventListener('click', () => button.setAttribute('aria-expanded', 'false'));
+    });
+  }
+
+  initMenu();
+</script>
+
 <style>
   .site-header {
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(251 246 238 / 0.92);
+    background: rgb(251 246 238 / 0.95);
     backdrop-filter: blur(8px);
     border-bottom: 1px solid var(--colour-crust);
   }
@@ -70,19 +103,13 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     font-style: italic;
   }
 
-  nav {
-    max-width: 100%;
-    overflow-x: auto;
-    scrollbar-width: none;
-  }
-
   .nav {
     display: flex;
+    flex-wrap: wrap;
     gap: 0.25rem;
     list-style: none;
     margin: 0;
     padding: 0;
-    white-space: nowrap;
   }
 
   .nav a {
@@ -98,5 +125,90 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
   .nav a[aria-current='page'] {
     background: var(--colour-crust);
     color: var(--colour-aubergine-dark);
+  }
+
+  .menu-button {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border: 2px solid var(--colour-aubergine);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--colour-aubergine);
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* Drei Striche als Menü-Symbol, beim Öffnen wird daraus ein X. */
+  .menu-button__icon,
+  .menu-button__icon::before,
+  .menu-button__icon::after {
+    display: block;
+    width: 1.1rem;
+    height: 2px;
+    background: currentColor;
+    transition: transform 0.2s ease;
+  }
+
+  .menu-button__icon {
+    position: relative;
+  }
+
+  .menu-button__icon::before,
+  .menu-button__icon::after {
+    content: '';
+    position: absolute;
+    left: 0;
+  }
+
+  .menu-button__icon::before {
+    top: -6px;
+  }
+
+  .menu-button__icon::after {
+    top: 6px;
+  }
+
+  .menu-button[aria-expanded='true'] .menu-button__icon {
+    background: transparent;
+  }
+
+  .menu-button[aria-expanded='true'] .menu-button__icon::before {
+    transform: translateY(6px) rotate(45deg);
+  }
+
+  .menu-button[aria-expanded='true'] .menu-button__icon::after {
+    transform: translateY(-6px) rotate(-45deg);
+  }
+
+  /* Schmale Bildschirme: Navigation als aufklappbare Liste unter der Kopfzeile. */
+  @media (max-width: 59.99rem) {
+    .has-menu nav {
+      display: none;
+      width: 100%;
+    }
+
+    .has-menu:has([aria-expanded='true']) nav {
+      display: block;
+    }
+
+    .has-menu .nav {
+      flex-direction: column;
+      padding-block: 0.5rem;
+    }
+
+    .has-menu .nav a {
+      padding: 0.75rem 1rem;
+      border-radius: 0.6rem;
+    }
+  }
+
+  /* Breite Bildschirme: Navigation immer sichtbar, keine Menü-Schaltfläche. */
+  @media (min-width: 60rem) {
+    .menu-button {
+      display: none !important;
+    }
   }
 </style>

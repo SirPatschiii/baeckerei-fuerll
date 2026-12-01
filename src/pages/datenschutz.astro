@@ -1,0 +1,98 @@
+---
+// Datenschutzerklärung. Die Website setzt keine Cookies, kein Tracking und lädt keine Inhalte von Dritten.
+// Der Abschnitt zum Hosting muss ergänzt werden, sobald der Hosting-Anbieter feststeht.
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+
+const { legal } = site;
+---
+
+<BaseLayout title="Datenschutz" description="Datenschutzerklärung der Bäckerei-Konditorei Reinhard Fürll.">
+  <section class="section">
+    <div class="container prose">
+      <h1>Datenschutzerklärung</h1>
+
+      <h2>Das Wichtigste in Kürze</h2>
+      <p>
+        Diese Website verwendet <strong>keine Cookies</strong>, <strong>kein Tracking</strong> und bindet{' '}
+        <strong>keine Inhalte von Drittanbietern</strong> ein. Schriftarten werden von unserem eigenen Server
+        geladen. Personenbezogene Daten fallen nur in den technisch notwendigen Server-Logdateien an.
+      </p>
+
+      <h2>Verantwortliche Stelle</h2>
+      <p>
+        {legal.company}<br />
+        {legal.street}<br />
+        {legal.postcode} {legal.town}<br />
+        Telefon: <a href={`tel:${legal.phone.replace(/\s/g, '')}`}>{legal.phone}</a><br />
+        E-Mail: <a href={`mailto:${legal.email}`}>{legal.email}</a>
+      </p>
+
+      <h2>Hosting und Server-Logdateien</h2>
+      <p class="todo">
+        [Wird ergänzt, sobald der Hosting-Anbieter feststeht: Name und Anschrift des Anbieters, Serverstandort,
+        Auftragsverarbeitungsvertrag.]
+      </p>
+      <p>
+        Beim Aufruf dieser Website werden durch den Hosting-Anbieter automatisch Informationen erfasst, die Ihr
+        Browser übermittelt: IP-Adresse, Datum und Uhrzeit des Abrufs, aufgerufene Seite, Referrer-URL,
+        Browsertyp und -version sowie das verwendete Betriebssystem. Diese Daten sind technisch erforderlich, um die
+        Website auszuliefern und ihre Sicherheit zu gewährleisten. Eine Zusammenführung mit anderen Datenquellen
+        findet nicht statt.
+      </p>
+      <p>
+        Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO. Unser berechtigtes Interesse liegt in der stabilen und
+        sicheren Bereitstellung der Website.
+      </p>
+
+      <h2>Kontakt per E-Mail oder Telefon</h2>
+      <p>
+        Wenn Sie uns per E-Mail oder Telefon kontaktieren, verarbeiten wir Ihre Angaben ausschließlich zur
+        Bearbeitung Ihrer Anfrage, z. B. einer Bestellung. Rechtsgrundlage ist Art. 6 Abs. 1 lit. b DSGVO, sofern Ihre
+        Anfrage mit einem Vertrag zusammenhängt, ansonsten Art. 6 Abs. 1 lit. f DSGVO. Die Daten werden gelöscht,
+        sobald sie nicht mehr erforderlich sind und keine gesetzlichen Aufbewahrungspflichten bestehen.
+      </p>
+
+      <h2>Links zu anderen Websites</h2>
+      <p>
+        Unsere Website enthält Links, etwa zu Google Maps („Route planen“) und Instagram. Erst wenn Sie einen
+        solchen Link anklicken, wird die Seite des jeweiligen Anbieters aufgerufen; ab dann gelten dessen
+        Datenschutzbestimmungen.
+      </p>
+
+      <h2>Verschlüsselung</h2>
+      <p>
+        Diese Website wird ausschließlich über eine verschlüsselte Verbindung (HTTPS) ausgeliefert. Sie erkennen
+        das am Schloss-Symbol in der Adresszeile Ihres Browsers.
+      </p>
+
+      <h2>Ihre Rechte</h2>
+      <p>Sie haben im Rahmen der gesetzlichen Bestimmungen jederzeit das Recht auf</p>
+      <ul>
+        <li>Auskunft über die zu Ihrer Person gespeicherten Daten (Art. 15 DSGVO),</li>
+        <li>Berichtigung unrichtiger Daten (Art. 16 DSGVO),</li>
+        <li>Löschung (Art. 17 DSGVO) und Einschränkung der Verarbeitung (Art. 18 DSGVO),</li>
+        <li>Datenübertragbarkeit (Art. 20 DSGVO),</li>
+        <li>Widerspruch gegen die Verarbeitung (Art. 21 DSGVO).</li>
+      </ul>
+      <p>Wenden Sie sich dazu einfach formlos an die oben genannte verantwortliche Stelle.</p>
+      <p>
+        Außerdem haben Sie das Recht, sich bei einer Datenschutz-Aufsichtsbehörde zu beschweren. Für uns zuständig
+        ist der{' '}
+        <a href="https://www.baden-wuerttemberg.datenschutz.de" rel="noopener">
+          Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg
+        </a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .todo {
+    padding: 0.75rem 1rem;
+    border: 2px dashed var(--colour-closed);
+    border-radius: 0.5rem;
+    color: var(--colour-closed);
+    font-weight: 600;
+  }
+</style>

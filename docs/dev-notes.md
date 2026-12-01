@@ -19,9 +19,14 @@ Technische Hinweise und Stolperfallen, die man sonst nur durch Ausprobieren wied
 
 ## Astro-Eigenheiten
 
-- Zeilenumbrüche zwischen Text und `{ausdruck}` im Template werden zusammengezogen – fehlendes Leerzeichen mit `{' '}` erzwingen.
+- Zeilenumbrüche zwischen Text und `{ausdruck}` **oder einem Inline-Element** (`<a>`, `<strong>`) am Zeilenanfang werden zusammengezogen – fehlendes Leerzeichen mit `{' '}` erzwingen. Prüfen nach dem Build (PowerShell):
+  ```powershell
+  Get-ChildItem dist\*.html | % { [regex]::Matches((Get-Content $_ -Raw), '[\p{L}\p{N},.:;!?)]<(strong|a |em)') | % Value }
+  ```
 - Code, der im Browser läuft (`<script>` in Komponenten), darf nichts aus `astro:content` importieren. Gemeinsame Logik liegt deshalb in `src/lib/` ohne Astro-Abhängigkeiten (Ausnahme: `src/lib/shops.ts`, nur serverseitig).
 - Daten für Browser-Skripte werden als JSON in `data-*`-Attributen übergeben.
+- Ein globales `[hidden] { display: none !important; }` sorgt dafür, dass das `hidden`-Attribut auch gegen `display: flex` in Komponenten gewinnt.
+- `src/content.config.ts` darf nur Module ohne Astro-Laufzeit importieren (z. B. `src/lib/days.ts`, `src/lib/products.ts`).
 
 ## Lokale Vorschau
 

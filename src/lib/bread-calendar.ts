@@ -1,6 +1,6 @@
 // Auswertung des Brotkalenders: Welche Backware gibt es an welchem Tag?
 
-import { dayKeys, dayShortLabels, type DayKey } from './days';
+import { dayAdverbs, dayKeys, dayShortLabels, joinGerman, type DayKey } from './days';
 
 export type DaySpec = DayKey | { day: DayKey; weeks: 'even' | 'odd' };
 
@@ -70,6 +70,29 @@ export function getExceptHint(item: CalendarItem): string | undefined {
   }
 
   return `außer ${item.except.map((day) => dayShortLabels[day]).join(', ')}`;
+}
+
+/**
+ * Beschreibt die Backtage eines Eintrags als Text, z. B. "montags und in geraden Kalenderwochen donnerstags"
+ * oder "täglich außer mittwochs".
+ * @param item Eintrag aus dem Brotkalender
+ * @returns Lesbare Angabe der Backtage
+ */
+export function describeBakingDays(item: CalendarItem): string {
+  if (item.days === 'daily') {
+    return item.except?.length
+      ? `täglich außer ${joinGerman(item.except.map((day) => dayAdverbs[day]))}`
+      : 'täglich';
+  }
+
+  const parts = item.days.map((spec) => {
+    if (typeof spec === 'string') {
+      return dayAdverbs[spec];
+    }
+    return `in ${spec.weeks === 'even' ? 'geraden' : 'ungeraden'} Kalenderwochen ${dayAdverbs[spec.day]}`;
+  });
+
+  return joinGerman(parts);
 }
 
 /**

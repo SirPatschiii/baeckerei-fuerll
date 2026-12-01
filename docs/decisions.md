@@ -67,3 +67,31 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 **Entscheidung:** Workflow `.github/workflows/ci.yml` führt bei jedem Pull Request und jedem Push auf `main` `npm ci` und `npm run build` aus (Typprüfung, Schema-Validierung der Inhalte, Build). Node-Version zentral in `.node-version` (26), wird von CI und fnm gleichermaßen gelesen.
 
 **Begründung:** Fehler in Code oder Inhaltsdateien fallen vor dem Merge auf, nicht erst beim Deployment. Deployment ist bewusst noch nicht Teil des Workflows, da das Hosting noch nicht gewählt ist.
+
+## 2026-12-01 – Sortiment als eigene Collection, Backtage nur im Brotkalender
+
+**Entscheidung:** Produktbeschreibungen liegen als Markdown in `src/content/products/` (eine Datei pro Produkt) mit Eigenschaften (`tags`) und Verweisen auf Einträge im Brotkalender (`calendar`, über `reference()`). Die Backtage werden daraus berechnet; Produkte ohne festen Backtag bekommen `availability` (z. B. „nur auf Bestellung“).
+
+**Begründung:** Backtage nur an einer Stelle pflegen. Die alte Seite hatte genau dadurch Widersprüche (siehe unten). Die Allergien-Seite erzeugt ihre Listen ebenfalls aus den `tags`.
+
+## 2026-12-01 – Widersprüche bei Backtagen: Brotkalender gilt
+
+**Entscheidung:** Wo die alte Seite „Aktuell“ andere Backtage nannte als der Brotkalender (Stand 01.2025), gilt der Brotkalender. Betroffen: Buchweizenbrot („Mo und Do“ vs. Do nur in geraden KW), Dinkel-Dreikornbrot („Di und Do“ vs. Do nur in ungeraden KW), Emmer-Urkornbrot („Mo, Mi, Sa“ vs. Mi, Sa), Pane Vegan („am Wochenende“ vs. Fr, Sa).
+
+**Offen:** Mit dem Inhaber klären, ob der Brotkalender aktuell ist.
+
+## 2026-12-01 – Keine gesundheitsbezogenen Werbeaussagen
+
+**Entscheidung:** Aussagen der alten Seite, die Wirkungen auf die Gesundheit versprechen, wurden nicht übernommen: Buchweizen „reguliert den Blutzuckerspiegel“ / „natürlicher Blutdrucksenker“, Nährstoffangaben in % NRV beim Pane Vegan, „FODMAPs abgebaut, deutlich bekömmlicher“, sowie der Abschnitt über Bisphenol A, Weichmacher und Lebensmittelindustrie auf der Allergien-Seite.
+
+**Begründung:** Gesundheitsbezogene Angaben sind nach der EU-Health-Claims-Verordnung (VO (EG) Nr. 1924/2006) nur mit zugelassenen Formulierungen erlaubt und ein häufiger Abmahngrund. Nährwertangaben setzen belastbare Analysen voraus. Kann bei Bedarf mit geprüften Formulierungen wieder ergänzt werden.
+
+## 2026-12-01 – Impressum und Datenschutz
+
+**Entscheidung:** Impressum mit den Angaben der alten Seite (jetzt nach § 5 DDG statt TMG), Daten zentral in `src/config/site.ts` (`legal`). E-Mail-Adresse als normaler `mailto:`-Link statt „(ät)“-Schreibweise. Kein Link auf die EU-OS-Plattform (seit Juli 2025 eingestellt). Datenschutzerklärung neu und kurz, da keine Cookies, kein Tracking und keine Drittinhalte. Der Abschnitt zum Hosting ist als sichtbarer Platzhalter markiert und muss vor dem Go-live ergänzt werden.
+
+**Hinweis:** Keine Rechtsberatung – vor dem Go-live prüfen lassen.
+
+## 2026-12-01 – Mobile Navigation
+
+**Entscheidung:** Unter 60rem Breite klappt die Navigation über eine „Menü“-Schaltfläche auf (`aria-expanded`, CSS `:has()`). Ohne JavaScript bleibt die Navigation dauerhaft sichtbar.
