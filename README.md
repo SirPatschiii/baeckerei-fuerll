@@ -4,7 +4,9 @@ Neue Website der Bäckerei-Konditorei Reinhard Fürll (Hüffenhardt & Haßmershe
 
 ## Entwicklung
 
-Voraussetzung: Node.js 22 oder neuer.
+Voraussetzung: Node.js in der Version aus `.node-version` (aktuell 26). Mit fnm wird sie beim Wechsel in den Ordner automatisch verwendet.
+
+Bei jedem Pull Request prüft GitHub Actions automatisch, ob die Seite fehlerfrei baut (`.github/workflows/ci.yml`).
 
 ```sh
 npm install      # Abhängigkeiten installieren

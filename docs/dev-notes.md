@@ -34,3 +34,9 @@ Technische Hinweise und Stolperfallen, die man sonst nur durch Ausprobieren wied
 - Jede Funktion bekommt einen Kommentarheader (JSDoc auf Deutsch).
 - Dateien enden mit einer Leerzeile.
 - Arbeit nur auf Branches, Merge nach `main` nur per PR durch einen Menschen, Commits nur nach Rückfrage mit Vorschlag für die Commit-Message.
+
+## CI
+
+- Workflow: `.github/workflows/ci.yml` (Node aus `.node-version`, `npm ci`, `npm run build`).
+- `npm ci` schlägt fehl, wenn `package-lock.json` nicht zu `package.json` passt – nach Änderungen an Abhängigkeiten immer die Lock-Datei mit committen.
+- Die GitHub-CLI (`gh`) ist installiert und angemeldet; PRs können per `gh pr create` erstellt werden.
