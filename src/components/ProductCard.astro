@@ -1,0 +1,128 @@
+---
+// Karte einer Backware im Sortiment: Name, Eigenschaften, Beschreibung und Backtage.
+// Die Backtage werden aus den verknüpften Einträgen des Brotkalenders ermittelt.
+import { getEntries, render, type CollectionEntry } from 'astro:content';
+import { describeBakingDays } from '../lib/bread-calendar';
+import { productTagLabels } from '../lib/products';
+
+interface Props {
+  product: CollectionEntry<'products'>;
+}
+
+const { product } = Astro.props;
+const { data } = product;
+const { Content } = await render(product);
+const calendarEntries = await getEntries(data.calendar);
+
+/**
+ * Baut die Angabe der Backtage zusammen. Bei mehreren Varianten (z. B. 500 g und 750 g)
+ * wird der Hinweis der Variante in Klammern ergänzt.
+ * @returns Backtage als Text, z. B. "mittwochs (500 g) · freitags (750 g, hefefrei)"
+ */
+function getBakingDaysText(): string | undefined {
+  if (calendarEntries.length === 0) {
+    return undefined;
+  }
+
+  return calendarEntries
+    .map(({ id, data: item }) => {
+      const days = describeBakingDays({ id, ...item });
+      return calendarEntries.length > 1 && item.note ? `${days} (${item.note})` : days;
+    })
+    .join(' · ');
+}
+
+const bakingDays = getBakingDaysText();
+---
+
+<article class="card product" data-product-tags={data.tags.join(' ')}>
+  <header>
+    <h3>
+      {data.name}
+      {data.isNew && <span class="product__new">Neu</span>}
+    </h3>
+    <p class="product__summary">{data.summary}</p>
+  </header>
+
+  {
+    data.tags.length > 0 && (
+      <ul class="product__tags" aria-label="Eigenschaften">
+        {data.tags.map((tag) => (
+          <li>{productTagLabels[tag]}</li>
+        ))}
+      </ul>
+    )
+  }
+
+  <div class="product__body">
+    <Content />
+  </div>
+
+  <p class="product__availability">
+    {bakingDays ? <>Frisch im Regal: {bakingDays}</> : data.availability}
+  </p>
+</article>
+
+<style>
+  .product {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .product h3 {
+    margin-bottom: 0.3rem;
+  }
+
+  .product__new {
+    display: inline-block;
+    margin-left: 0.4rem;
+    padding: 0.1rem 0.5rem;
+    border-radius: 999px;
+    background: var(--colour-gold);
+    color: #fff;
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    vertical-align: middle;
+  }
+
+  .product__summary {
+    font-weight: 600;
+  }
+
+  .product__tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem;
+    list-style: none;
+    margin: 0 0 1rem;
+    padding: 0;
+  }
+
+  .product__tags li {
+    padding: 0.15rem 0.6rem;
+    border-radius: 999px;
+    background: var(--colour-gold-light);
+    color: var(--colour-aubergine-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+  }
+
+  .product__body {
+    color: var(--colour-text-muted);
+  }
+
+  .product__body :global(ul) {
+    padding-left: 1.1rem;
+  }
+
+  .product__availability {
+    margin: auto 0 0;
+    padding-top: 1rem;
+    border-top: 1px solid var(--colour-crust);
+    font-weight: 600;
+    color: var(--colour-aubergine);
+  }
+</style>

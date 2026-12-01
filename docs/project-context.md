@@ -43,5 +43,7 @@ Ziel: Aus der veralteten Baukasten-Seite eine moderne, schnelle, mobilfreundlich
 ## Inhaltsquellen
 
 - Texte, Öffnungszeiten und Brotkalender wurden am 01.12.2026 von der alten Website übernommen.
-- **Noch nicht übernommen:** Seite „Aktuell“ (Produktbeschreibungen Vollkorn-Urlaib, Bauernbrot, Pane Vegan, Buchweizenbrot, hefefreies Dinkel-Kartoffelbrot …), Seite „Allergien und Co.“, Impressum/Datenschutz, Fotos.
+- Produktbeschreibungen („Aktuell“), Allergien-Seite und Impressum wurden am 01.12.2026 übernommen (Texte überarbeitet, siehe decisions.md). Die Datenschutzerklärung wurde neu geschrieben, da die alte auf den Telekom-Baukasten (Cookies) zugeschnitten war.
+- **Noch nicht übernommen:** Fotos und Bildergalerien (Torten, Brote), Logo.
+- Kontakt laut altem Impressum: E-Mail baeckereifuerll@t-online.de, USt-ID DE 144052985, Handwerkskammer Mannheim Rhein-Neckar-Odenwald.
 - Logo und Fotos liegen bisher nur auf der alten Website – Originaldateien beim Inhaber erfragen.

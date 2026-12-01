@@ -1,0 +1,118 @@
+---
+// Über uns: Handwerk, Regionalität und Nachhaltigkeit der Bäckerei-Konditorei Fürll.
+import BaseLayout from '../layouts/BaseLayout.astro';
+
+const sustainability = [
+  { value: '100 %', label: 'Strom aus erneuerbarer Energie (Wasserkraft)' },
+  { value: '22 kW', label: 'Solaranlage auf dem Dach des Hauptgeschäfts' },
+  { value: '≈ 19.000 kWh', label: 'Solarstrom pro Jahr' },
+  { value: '≈ 12 t', label: 'CO₂ pro Jahr eingespart' },
+];
+---
+
+<BaseLayout
+  title="Über uns"
+  description="Handwerk, Regionalität und Nachhaltigkeit: So backt die Bäckerei-Konditorei Fürll in Hüffenhardt."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Über uns</p>
+      <h1>Gut Ding will Weile haben</h1>
+      <p class="lead">
+        Unsere Fachkräfte backen mit viel Liebe und Sachverstand nach eigenen Rezepturen – mehrmals täglich frisch,
+        mit besten, naturbelassenen Zutaten, vornehmlich von regionalen Anbietern.
+      </p>
+
+      <div class="prose">
+        <h2>Handwerk wie zu Opas Zeiten</h2>
+        <p>
+          Für volles Aroma sorgen traditionelle Verfahren: Vorteige, lange Teigruhezeiten, Quell- und Kochstücke und
+          eigene Sauerteige. Während der langen Teigruhe entwickelt sich eine Fülle von Aromen – das Brot wird
+          saftiger und hält länger frisch. Ähnlich wie bei Käse und Wein.
+        </p>
+        <p>
+          Handwerklich gebackenes Brot und Brötchen sind der preiswerteste Luxus, den sich jeder leisten kann.
+          Kommen Sie doch einfach einmal vorbei und überzeugen Sie sich von unserer Auswahl und Qualität!
+        </p>
+
+        <h2>Aus der Region, für die Region</h2>
+        <p>
+          Wenn irgend möglich, beziehen wir unsere Zutaten von regionalen Anbietern. Das sorgt für kurze Wege und
+          erhält und schafft Arbeitsplätze in der Region.
+        </p>
+        <p>
+          Im Rahmen unserer Möglichkeiten unterstützen wir örtliche Vereine, die Kirchengemeinden und die
+          Gemeindeverwaltung bei ihren Veranstaltungen – und die Tafel in Mosbach.
+        </p>
+
+        <h2>Nachhaltigkeit – für uns nicht nur ein Wort</h2>
+      </div>
+
+      <div class="stats">
+        {
+          sustainability.map((item) => (
+            <div class="stats__item">
+              <p class="stats__value">{item.value}</p>
+              <p class="stats__label">{item.label}</p>
+            </div>
+          ))
+        }
+      </div>
+
+      <div class="prose">
+        <ul>
+          <li>Die Abwärme unserer Backöfen erwärmt unser Wasser und unterstützt über einen Pufferspeicher die Zentralheizung.</li>
+          <li>
+            Elektronische Thermostate sorgen dafür, dass nur geheizt wird, wo es nötig ist – die Verkaufsräume etwa nur
+            während der Öffnungszeiten. Das spart bis zu 30&nbsp;% Heizkosten.
+          </li>
+          <li>Wo es sinnvoll ist, haben wir auf LED-Beleuchtung umgestellt.</li>
+          <li>
+            Seit September 2025 liefern wir elektrisch aus – mit einem gebrauchten E-Transporter. Denn Nachhaltigkeit
+            heißt für uns auch, Bestehendes möglichst lange und sinnvoll zu nutzen.
+          </li>
+          <li>
+            30 Minuten vor Ladenschluss gibt es Brot, Brötchen und Süßstückchen mit 30&nbsp;% Rabatt – damit möglichst
+            nichts im Müll landet.
+          </li>
+        </ul>
+        <p>Alles auch zum Wohle nachfolgender Generationen.</p>
+
+        <h2>Warum tragen wir keine Einmalhandschuhe?</h2>
+        <p>
+          Diese Frage hören wir immer wieder, besonders seit der Pandemie. Die Antwort hat die Berufsgenossenschaft
+          Nahrungsmittel und Gastgewerbe ausführlich zusammengestellt:{' '}
+          <a href="https://medien.bgn.de/index.php?catalog=report_1_2021_gast#page_6" rel="noopener">BGN-Report 1/2021</a>.
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .stats {
+    display: grid;
+    gap: 1rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr));
+    margin: 1rem 0 1.5rem;
+  }
+
+  .stats__item {
+    padding: 1.25rem;
+    border-radius: var(--radius);
+    background: var(--colour-crust);
+  }
+
+  .stats__value {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-size: 1.8rem;
+    font-weight: 700;
+    color: var(--colour-aubergine);
+  }
+
+  .stats__label {
+    margin: 0;
+    color: var(--colour-text-muted);
+  }
+</style>

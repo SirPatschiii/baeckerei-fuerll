@@ -54,6 +54,9 @@ h3 {
   color: var(--colour-aubergine-dark);
   margin: 0 0 0.6em;
   font-weight: 600;
+  /* Lange deutsche Wörter (z. B. "Datenschutzerklärung") auf schmalen Bildschirmen trennen. */
+  overflow-wrap: break-word;
+  hyphens: auto;
 }
 
 h1 {
@@ -178,6 +181,33 @@ img {
   .grid--quad {
     grid-template-columns: repeat(4, 1fr);
   }
+}
+
+/* Das hidden-Attribut hat immer Vorrang, auch vor display-Angaben von Komponenten. */
+[hidden] {
+  display: none !important;
+}
+
+/* Fließtext-Seiten (z. B. Über uns, Impressum): angenehme Zeilenlänge und Abstände. */
+.prose {
+  max-width: 46rem;
+}
+
+.prose h2 {
+  margin-top: 2.5rem;
+  font-size: clamp(1.4rem, 3vw, 1.8rem);
+}
+
+.prose h3 {
+  margin-top: 1.75rem;
+}
+
+.prose ul {
+  padding-left: 1.2rem;
+}
+
+.prose li::marker {
+  color: var(--colour-gold);
 }
 
 .visually-hidden {

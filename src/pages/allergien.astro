@@ -1,0 +1,115 @@
+---
+// Allergien & Unverträglichkeiten: Angebot ohne Weizen, glutenfrei, laktose- und hefefrei.
+// Die Listen der Backwaren werden aus dem Sortiment (Eigenschaften) erzeugt.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import type { ProductTag } from '../lib/products';
+
+const products = (await getCollection('products')).sort((first, second) =>
+  first.data.name.localeCompare(second.data.name, 'de'),
+);
+
+/**
+ * Liefert die Namen aller Backwaren mit einer bestimmten Eigenschaft.
+ * @param tag Eigenschaft, z. B. "weizenfrei"
+ * @returns Namen der passenden Backwaren
+ */
+function namesWithTag(tag: ProductTag): string[] {
+  return products.filter((product) => product.data.tags.includes(tag)).map((product) => product.data.name);
+}
+
+const lists = [
+  { title: 'Ohne Weizen', names: namesWithTag('weizenfrei') },
+  { title: 'Vegan', names: namesWithTag('vegan') },
+  { title: 'Ohne Backhefe', names: namesWithTag('hefefrei') },
+];
+---
+
+<BaseLayout
+  title="Allergien & Unverträglichkeiten"
+  description="Backwaren ohne Weizen, glutenfrei auf Bestellung, laktose- und hefefrei – die Bäckerei-Konditorei Fürll berät Sie gerne."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Allergien &amp; Unverträglichkeiten</p>
+      <h1>Wir wissen, was drin ist</h1>
+      <p class="lead">
+        Immer mehr Menschen vertragen bestimmte Zutaten nicht. Deshalb haben wir unser Sortiment Schritt für Schritt
+        um Backwaren ohne Weizen, glutenfreies Brot sowie laktose- und hefefreie Backwaren erweitert.
+      </p>
+
+      <div class="prose">
+        <h2>Dinkel ist bei uns Dinkel</h2>
+        <p>
+          Weizenmehl ist der heimliche Star in jeder Backstube – auch bei uns wird es am meisten verarbeitet, weil es
+          sich so einfach verarbeiten lässt. Wer Weizen nicht verträgt, findet bei uns aber viele Alternativen aus
+          Dinkel, Emmer, Einkorn und anderen Urgetreiden: Brot, Brötchen, Dauergebäck, Süßstückchen, Zöpfe und Kuchen.
+        </p>
+        <p>
+          <strong>Alle unsere Dinkelbackwaren werden ganz ohne Weizenmehl hergestellt.</strong> Das ist nicht
+          überall so: Oft werden bis zu 10&nbsp;% Weizenmehl zugesetzt – gesetzlich erlaubt, weil die Backwaren damit
+          leichter gelingen und günstiger sind.
+        </p>
+        <p class="callout">Halten Sie im Laden einfach Ausschau nach unseren <strong>blauen Preisschildern</strong>!</p>
+
+        <h2>Glutenfrei, laktosefrei, hefefrei</h2>
+        <ul>
+          <li><strong>Glutenfreies Brot</strong> backen wir auf Bestellung frisch für Sie – es ist nicht täglich im Sortiment.</li>
+          <li>Diverse <strong>laktosefreie</strong> und <strong>hefefreie</strong> Backwaren runden unser Angebot ab.</li>
+          <li>
+            Fragen Sie unser Verkaufsteam nach den <strong>Backwarenlisten</strong>, die wir für Allergiker
+            zusammengestellt haben. Wir beraten Sie gerne zu Zutaten und Allergenen.
+          </li>
+        </ul>
+      </div>
+
+      <h2 class="lists__title">Eine Auswahl aus unserem Sortiment</h2>
+      <div class="grid">
+        {
+          lists.map((list) => (
+            <article class="card">
+              <h3>{list.title}</h3>
+              <ul>
+                {list.names.map((name) => (
+                  <li>{name}</li>
+                ))}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+      <p class="hint">
+        Beschreibungen und Backtage finden Sie im <a href="/sortiment">Sortiment</a> und im{' '}
+        <a href="/brotkalender">Brotkalender</a>.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .callout {
+    padding: 1rem 1.25rem;
+    border-left: 4px solid #2f5ea8;
+    border-radius: 0 var(--radius) var(--radius) 0;
+    background: #e8eef8;
+  }
+
+  .lists__title {
+    margin-top: 3rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+  }
+
+  .card ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  .card li::marker {
+    color: var(--colour-gold);
+  }
+
+  .hint {
+    margin-top: 1.5rem;
+    color: var(--colour-text-muted);
+  }
+</style>

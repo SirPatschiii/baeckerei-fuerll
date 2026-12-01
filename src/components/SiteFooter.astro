@@ -1,7 +1,6 @@
 ---
-// Fußzeile mit Kurzadressen beider Filialen und Instagram-Link.
-// Impressum und Datenschutz werden ergänzt, sobald die Seiten existieren.
-import { site } from '../config/site';
+// Fußzeile mit Kurzadressen beider Filialen, Instagram-Link sowie Impressum und Datenschutz.
+import { legalNavigation, site } from '../config/site';
 import { getShops } from '../lib/shops';
 
 const shops = await getShops();
@@ -34,6 +33,15 @@ const year = new Date().getFullYear();
   </div>
   <div class="container site-footer__bottom">
     <p>© {year} {site.owner}</p>
+    <ul class="site-footer__legal">
+      {
+        legalNavigation.map((item) => (
+          <li>
+            <a href={item.href}>{item.label}</a>
+          </li>
+        ))
+      }
+    </ul>
   </div>
 </footer>
 
@@ -64,7 +72,19 @@ const year = new Date().getFullYear();
     font-style: normal;
   }
 
+  .site-footer__legal {
+    display: flex;
+    gap: 1.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
   .site-footer__bottom {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
     margin-top: 2.5rem;
     padding-block: 1.25rem;
     border-top: 1px solid rgb(255 255 255 / 0.15);

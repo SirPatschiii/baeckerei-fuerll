@@ -24,6 +24,8 @@ Alle Inhalte liegen als Dateien in `src/content/` und werden beim Build gegen ei
 | Filialen, Öffnungszeiten, Rabattzeiten | `src/content/shops.yaml` |
 | Brot- und Brötchenkalender | `src/content/bread-calendar.yaml` |
 | Neuigkeiten | `src/content/news/*.md` (eine Datei pro Meldung) |
+| Sortiment (Beschreibungen, Eigenschaften) | `src/content/products/*.md` (eine Datei pro Produkt, Backtage über `calendar`) |
+| Impressum-Angaben | `src/config/site.ts` (`legal`) |
 | Name, Instagram, Stand des Brotkalenders | `src/config/site.ts` |
 
 Eine neue Meldung ist eine neue Markdown-Datei mit diesem Kopf:

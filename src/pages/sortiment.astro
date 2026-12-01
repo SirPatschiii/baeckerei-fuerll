@@ -1,0 +1,165 @@
+---
+// Sortiment: ausgewählte Backwaren nach Kategorie, filterbar nach Eigenschaften (z. B. "Ohne Weizen").
+// Ohne JavaScript werden alle Backwaren angezeigt, die Filter bleiben ausgeblendet.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ProductCard from '../components/ProductCard.astro';
+import { productCategories, productCategoryLabels, productTagLabels, productTags } from '../lib/products';
+
+const products = (await getCollection('products')).sort((first, second) =>
+  first.data.name.localeCompare(second.data.name, 'de'),
+);
+
+const sections = productCategories
+  .map((category) => ({
+    category,
+    label: productCategoryLabels[category],
+    items: products.filter((product) => product.data.category === category),
+  }))
+  .filter((section) => section.items.length > 0);
+---
+
+<BaseLayout
+  title="Sortiment"
+  description="Brot, Brötchen und Süßes der Bäckerei-Konditorei Fürll – viele Sorten ohne Weizen, vegan oder ohne Backhefe."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Sortiment</p>
+      <h1>Unsere Spezialitäten</h1>
+      <p class="lead">
+        Eine Auswahl unserer Backwaren – gebacken nach eigenen Rezepten, mit Vorteigen, eigenen Sauerteigen und
+        langer Teigruhe. Was es wann gibt, steht auch im <a href="/brotkalender">Brotkalender</a>.
+      </p>
+
+      <div class="filters" data-filters hidden>
+        <p class="filters__label" id="filter-label">Filtern:</p>
+        <div class="filters__buttons" role="group" aria-labelledby="filter-label">
+          <button type="button" data-filter="" aria-pressed="true">Alle</button>
+          {
+            productTags.map((tag) => (
+              <button type="button" data-filter={tag} aria-pressed="false">
+                {productTagLabels[tag]}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+
+      {
+        sections.map((section) => (
+          <section class="products" data-product-section aria-labelledby={`kategorie-${section.category}`}>
+            <h2 id={`kategorie-${section.category}`}>{section.label}</h2>
+            <div class="grid">
+              {section.items.map((product) => (
+                <ProductCard product={product} />
+              ))}
+            </div>
+          </section>
+        ))
+      }
+
+      <p class="hint" data-filter-empty hidden>Für diese Auswahl haben wir gerade keine Backwaren im Sortiment.</p>
+
+      <p class="hint">
+        Daneben gibt es bei uns natürlich jeden Tag die Klassiker – von Brezeln und Laugenweck bis zum Besenbrot.
+        Fragen Sie in unseren Fachgeschäften gerne nach Zutaten und Allergenen.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  /**
+   * Blendet Backwaren und leere Kategorien entsprechend des gewählten Filters ein bzw. aus.
+   * @param tag Gewählte Eigenschaft; leerer Text zeigt alle Backwaren
+   */
+  function applyFilter(tag: string): void {
+    document.querySelectorAll<HTMLElement>('[data-product-tags]').forEach((card) => {
+      const tags = (card.dataset.productTags ?? '').split(' ');
+      card.hidden = tag !== '' && !tags.includes(tag);
+    });
+
+    let visibleSections = 0;
+    document.querySelectorAll<HTMLElement>('[data-product-section]').forEach((section) => {
+      const hasVisible = section.querySelector('[data-product-tags]:not([hidden])') !== null;
+      section.hidden = !hasVisible;
+      if (hasVisible) {
+        visibleSections++;
+      }
+    });
+
+    document.querySelector<HTMLElement>('[data-filter-empty]')?.toggleAttribute('hidden', visibleSections > 0);
+
+    document.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
+      button.setAttribute('aria-pressed', String(button.dataset.filter === tag));
+    });
+  }
+
+  /**
+   * Aktiviert die Filterleiste und verknüpft die Schaltflächen mit dem Filter.
+   */
+  function initFilters(): void {
+    const filters = document.querySelector<HTMLElement>('[data-filters]');
+    if (!filters) {
+      return;
+    }
+
+    filters.hidden = false;
+    filters.querySelectorAll<HTMLButtonElement>('[data-filter]').forEach((button) => {
+      button.addEventListener('click', () => applyFilter(button.dataset.filter ?? ''));
+    });
+  }
+
+  initFilters();
+</script>
+
+<style>
+  .filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem 0.75rem;
+    margin: 2rem 0 0.5rem;
+  }
+
+  .filters__label {
+    margin: 0;
+    font-weight: 700;
+  }
+
+  .filters__buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filters button {
+    padding: 0.45rem 0.9rem;
+    border: 2px solid var(--colour-aubergine);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--colour-aubergine);
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .filters button[aria-pressed='true'] {
+    background: var(--colour-aubergine);
+    color: #fff;
+  }
+
+  .products {
+    margin-top: 2.5rem;
+  }
+
+  .products h2 {
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+  }
+
+  .hint {
+    margin-top: 2rem;
+    color: var(--colour-text-muted);
+  }
+</style>

@@ -24,19 +24,23 @@ const dateFormatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long' });
 const highlights = [
   {
     title: 'Zeit für Geschmack',
-    text: 'Vorteige, eigene Sauerteige und lange Teigruhe – wie zu Opas Zeiten. Das macht unser Brot aromatisch, saftig, länger frisch und bekömmlicher.',
+    text: 'Vorteige, eigene Sauerteige und lange Teigruhe – wie zu Opas Zeiten. Das macht unser Brot aromatisch, saftig und länger frisch.',
+    link: { href: '/ueber-uns', label: 'Unser Handwerk' },
   },
   {
     title: 'Dinkel ist Dinkel',
     text: 'Wo bei uns Dinkel draufsteht, ist auch Dinkel drin: Alle Dinkelbackwaren backen wir ganz ohne Weizenmehl. Achten Sie auf die blauen Preisschilder!',
+    link: { href: '/sortiment', label: 'Zum Sortiment' },
   },
   {
     title: 'Auch für Allergiker',
     text: 'Gluten-, hefe-, laktose- oder weizenfrei – fragen Sie unser Verkaufsteam nach den passenden Backwarenlisten. Glutenfreies Brot backen wir auf Bestellung.',
+    link: { href: '/allergien', label: 'Mehr zu Allergien' },
   },
   {
     title: 'Regional & nachhaltig',
     text: 'Zutaten möglichst aus der Region, Ökostrom, eine eigene Solaranlage, Abwärmenutzung der Backöfen und ein elektrischer Lieferwagen.',
+    link: { href: '/ueber-uns', label: 'Mehr über uns' },
   },
 ];
 
@@ -125,6 +129,7 @@ const structuredData = {
             <article class="card">
               <h3>{highlight.title}</h3>
               <p>{highlight.text}</p>
+              <a href={highlight.link.href}>{highlight.link.label}</a>
             </article>
           ))
         }

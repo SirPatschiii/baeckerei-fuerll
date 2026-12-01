@@ -32,6 +32,29 @@ export const dayShortLabels: Record<AnyDayKey, string> = {
   sat: 'Sa',
 };
 
+// Wochentage als Adverb ("montags"), für Angaben wie "immer montags und donnerstags".
+export const dayAdverbs: Record<AnyDayKey, string> = {
+  sun: 'sonntags',
+  mon: 'montags',
+  tue: 'dienstags',
+  wed: 'mittwochs',
+  thu: 'donnerstags',
+  fri: 'freitags',
+  sat: 'samstags',
+};
+
+/**
+ * Verbindet Textteile zu einer deutschen Aufzählung, z. B. "a, b und c".
+ * @param parts Einzelne Textteile
+ * @returns Aufzählung mit "und" vor dem letzten Teil
+ */
+export function joinGerman(parts: readonly string[]): string {
+  if (parts.length <= 1) {
+    return parts.join('');
+  }
+  return `${parts.slice(0, -1).join(', ')} und ${parts[parts.length - 1]}`;
+}
+
 /**
  * Prüft, ob ein beliebiger Wochentag ein Öffnungstag ist.
  * @param day Wochentag inklusive Sonntag

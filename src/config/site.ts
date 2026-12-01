@@ -11,6 +11,18 @@ export const site = {
     handle: 'baeckerei_fuerll',
     url: 'https://www.instagram.com/baeckerei_fuerll/',
   },
+  // Pflichtangaben für Impressum und Datenschutzerklärung.
+  legal: {
+    company: 'Bäckerei-Konditorei Reinhard Fürll',
+    representative: 'Bäckermeister Reinhard Fürll',
+    street: 'Hauptstraße 32',
+    postcode: '74928',
+    town: 'Hüffenhardt',
+    phone: '06268 223',
+    email: 'baeckereifuerll@t-online.de',
+    vatId: 'DE 144052985',
+    chamber: 'Handwerkskammer Mannheim Rhein-Neckar-Odenwald, B1, 1–2, 68159 Mannheim',
+  },
   // Stand des Brotkalenders, wird unter dem Kalender angezeigt.
   breadCalendarAsOf: 'Januar 2025',
   // Rabatt auf Brot, Brötchen und Süßstückchen kurz vor Ladenschluss.
@@ -19,6 +31,14 @@ export const site = {
 
 export const navigation = [
   { href: '/', label: 'Start' },
+  { href: '/sortiment', label: 'Sortiment' },
   { href: '/brotkalender', label: 'Brotkalender' },
+  { href: '/allergien', label: 'Allergien' },
+  { href: '/ueber-uns', label: 'Über uns' },
   { href: '/#filialen', label: 'Filialen' },
+] as const;
+
+export const legalNavigation = [
+  { href: '/impressum', label: 'Impressum' },
+  { href: '/datenschutz', label: 'Datenschutz' },
 ] as const;
