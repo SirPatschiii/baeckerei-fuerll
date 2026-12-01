@@ -1,0 +1,102 @@
+---
+// Kopfzeile mit Wortmarke und Hauptnavigation. Kommt ohne JavaScript aus:
+// Auf schmalen Bildschirmen scrollt die Navigation horizontal.
+import { navigation, site } from '../config/site';
+
+const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
+---
+
+<header class="site-header">
+  <div class="container site-header__inner">
+    <a class="wordmark" href="/" aria-label={`${site.name} – zur Startseite`}>
+      <span class="wordmark__small">Bäckerei · Konditorei</span>
+      <span class="wordmark__name">Fürll</span>
+    </a>
+    <nav aria-label="Hauptnavigation">
+      <ul class="nav">
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href} aria-current={currentPath === item.href ? 'page' : undefined}>
+                {item.label}
+              </a>
+            </li>
+          ))
+        }
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<style>
+  .site-header {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgb(251 246 238 / 0.92);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--colour-crust);
+  }
+
+  .site-header__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.25rem 1.5rem;
+    padding-block: 0.6rem;
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    line-height: 1;
+    text-decoration: none;
+    color: var(--colour-aubergine);
+  }
+
+  .wordmark__small {
+    font-size: 0.7rem;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--colour-gold);
+  }
+
+  .wordmark__name {
+    font-family: var(--font-heading);
+    font-size: 1.9rem;
+    font-weight: 700;
+    font-style: italic;
+  }
+
+  nav {
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .nav {
+    display: flex;
+    gap: 0.25rem;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    white-space: nowrap;
+  }
+
+  .nav a {
+    display: block;
+    padding: 0.5rem 0.75rem;
+    border-radius: 999px;
+    font-weight: 600;
+    text-decoration: none;
+    color: var(--colour-text);
+  }
+
+  .nav a:hover,
+  .nav a[aria-current='page'] {
+    background: var(--colour-crust);
+    color: var(--colour-aubergine-dark);
+  }
+</style>

@@ -1,0 +1,203 @@
+/* Globale Gestaltung: Farben aus dem Logo (Aubergine und Weizengold) auf warmem, hellem Grund. */
+
+@import '@fontsource-variable/fraunces';
+@import '@fontsource-variable/source-sans-3';
+
+:root {
+  --colour-aubergine: #5a1e4b;
+  --colour-aubergine-dark: #3f1334;
+  --colour-gold: #c99a3f;
+  --colour-gold-light: #f3e2bd;
+  --colour-cream: #fbf6ee;
+  --colour-crust: #efe4d2;
+  --colour-text: #2e2228;
+  --colour-text-muted: #6b5a62;
+  --colour-surface: #ffffff;
+  --colour-open: #2f7a4a;
+  --colour-closed: #a33b3b;
+
+  --font-heading: 'Fraunces Variable', Georgia, serif;
+  --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
+
+  --radius: 0.9rem;
+  --shadow: 0 1px 2px rgb(46 34 40 / 0.06), 0 6px 20px rgb(46 34 40 / 0.07);
+  --content-width: 72rem;
+  --space-section: clamp(3rem, 8vw, 5.5rem);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  color: var(--colour-text);
+  background: var(--colour-cream);
+}
+
+h1,
+h2,
+h3 {
+  font-family: var(--font-heading);
+  line-height: 1.15;
+  color: var(--colour-aubergine-dark);
+  margin: 0 0 0.6em;
+  font-weight: 600;
+}
+
+h1 {
+  font-size: clamp(2.2rem, 6vw, 3.6rem);
+}
+
+h2 {
+  font-size: clamp(1.7rem, 4vw, 2.4rem);
+}
+
+h3 {
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0 0 1em;
+}
+
+a {
+  color: var(--colour-aubergine);
+  text-underline-offset: 0.18em;
+}
+
+a:hover {
+  color: var(--colour-aubergine-dark);
+}
+
+:focus-visible {
+  outline: 3px solid var(--colour-gold);
+  outline-offset: 2px;
+}
+
+img {
+  max-width: 100%;
+  height: auto;
+  display: block;
+}
+
+.container {
+  width: min(100% - 2.5rem, var(--content-width));
+  margin-inline: auto;
+}
+
+.section {
+  padding-block: var(--space-section);
+}
+
+.section--crust {
+  background: var(--colour-crust);
+}
+
+.eyebrow {
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--colour-gold);
+  margin-bottom: 0.5rem;
+}
+
+.lead {
+  font-size: 1.2rem;
+  color: var(--colour-text-muted);
+  max-width: 40rem;
+}
+
+.button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.8rem 1.4rem;
+  border-radius: 999px;
+  font-weight: 700;
+  text-decoration: none;
+  background: var(--colour-aubergine);
+  color: #fff;
+  border: 2px solid var(--colour-aubergine);
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.button:hover {
+  background: var(--colour-aubergine-dark);
+  border-color: var(--colour-aubergine-dark);
+  color: #fff;
+}
+
+.button--ghost {
+  background: transparent;
+  color: var(--colour-aubergine);
+}
+
+.button--ghost:hover {
+  background: var(--colour-aubergine);
+  color: #fff;
+}
+
+.card {
+  background: var(--colour-surface);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 1.5rem;
+}
+
+.grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+}
+
+/* Raster für vier Kacheln: 1 Spalte (Handy), 2 Spalten (Tablet), 4 Spalten (Desktop). */
+.grid--quad {
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 40rem) {
+  .grid--quad {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 64rem) {
+  .grid--quad {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  * {
+    transition: none !important;
+  }
+}

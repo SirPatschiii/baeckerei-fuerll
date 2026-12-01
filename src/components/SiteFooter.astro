@@ -1,0 +1,78 @@
+---
+// Fußzeile mit Kurzadressen beider Filialen und Instagram-Link.
+// Impressum und Datenschutz werden ergänzt, sobald die Seiten existieren.
+import { site } from '../config/site';
+import { getShops } from '../lib/shops';
+
+const shops = await getShops();
+const year = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="container site-footer__grid">
+    <div>
+      <p class="site-footer__name">{site.name}</p>
+      <p>Inhaber {site.owner}</p>
+      <p>
+        Folgen Sie uns auf Instagram:<br />
+        <a href={site.instagram.url} rel="noopener">@{site.instagram.handle}</a>
+      </p>
+    </div>
+    {
+      shops.map(({ data }) => (
+        <address>
+          <strong>{data.name}</strong>
+          <br />
+          {data.street}
+          <br />
+          {data.postcode} {data.town}
+          <br />
+          <a href={`tel:${data.phone.replace(/\s/g, '')}`}>Tel. {data.phone}</a>
+        </address>
+      ))
+    }
+  </div>
+  <div class="container site-footer__bottom">
+    <p>© {year} {site.owner}</p>
+  </div>
+</footer>
+
+<style>
+  .site-footer {
+    background: var(--colour-aubergine-dark);
+    color: #f1e6ee;
+    padding-top: 3rem;
+  }
+
+  .site-footer a {
+    color: var(--colour-gold-light);
+  }
+
+  .site-footer__grid {
+    display: grid;
+    gap: 2rem;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+  }
+
+  .site-footer__name {
+    font-family: var(--font-heading);
+    font-size: 1.3rem;
+    color: #fff;
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .site-footer__bottom {
+    margin-top: 2.5rem;
+    padding-block: 1.25rem;
+    border-top: 1px solid rgb(255 255 255 / 0.15);
+    font-size: 0.9rem;
+    opacity: 0.8;
+  }
+
+  .site-footer__bottom p {
+    margin: 0;
+  }
+</style>

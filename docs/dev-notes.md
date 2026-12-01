@@ -1,0 +1,36 @@
+# Entwicklungsnotizen
+
+Technische Hinweise und Stolperfallen, die man sonst nur durch Ausprobieren wiederfindet.
+
+## Umgebung
+
+- Windows 11, PowerShell 7. Node.js 26 und fnm wurden am 01.12.2026 per winget installiert.
+- Shells, die vor der Node-Installation gestartet wurden, finden `node`/`npm` erst nach einem Neuladen des PATH:
+  ```powershell
+  $env:Path = [Environment]::GetEnvironmentVariable('Path','Machine') + ';' + [Environment]::GetEnvironmentVariable('Path','User')
+  ```
+- Git steht auf `core.autocrlf=true`. Dateien werden lokal mit LF geschrieben, Git meldet deshalb „LF will be replaced by CRLF“. Noch keine `.gitattributes` – bei Bedarf `* text=auto eol=lf` ergänzen.
+
+## Versionen
+
+- Astro 7.4, TypeScript 6, `@astrojs/check` für die Typprüfung im Build (`npm run build` = `astro check && astro build`).
+- Content Layer API: Konfiguration in `src/content.config.ts`, Loader aus `astro/loaders` (`file()` für YAML, `glob()` für Markdown), Zod aus `astro/zod` (Zod 4).
+- Collections laden ihre Einträge **nicht** in Dateireihenfolge – Sortierung immer explizit vornehmen (siehe `sortByName`, `getShops`).
+
+## Astro-Eigenheiten
+
+- Zeilenumbrüche zwischen Text und `{ausdruck}` im Template werden zusammengezogen – fehlendes Leerzeichen mit `{' '}` erzwingen.
+- Code, der im Browser läuft (`<script>` in Komponenten), darf nichts aus `astro:content` importieren. Gemeinsame Logik liegt deshalb in `src/lib/` ohne Astro-Abhängigkeiten (Ausnahme: `src/lib/shops.ts`, nur serverseitig).
+- Daten für Browser-Skripte werden als JSON in `data-*`-Attributen übergeben.
+
+## Lokale Vorschau
+
+- `npm run dev` → http://localhost:4321
+- Für die Browser-Vorschau in der Claude-Desktop-App liegt die Startkonfiguration **außerhalb** des Repos unter `Web\.claude\launch.json` (startet `npm --prefix baeckerei-fuerll run dev`). Die App meldet ggf. einen anderen Port, Astro läuft trotzdem auf 4321.
+
+## Konventionen (aus CLAUDE.md)
+
+- Kommentare auf Deutsch, Code auf Englisch (britische Schreibweise, z. B. `--colour-*`).
+- Jede Funktion bekommt einen Kommentarheader (JSDoc auf Deutsch).
+- Dateien enden mit einer Leerzeile.
+- Arbeit nur auf Branches, Merge nach `main` nur per PR durch einen Menschen, Commits nur nach Rückfrage mit Vorschlag für die Commit-Message.

@@ -1,0 +1,271 @@
+---
+// Startseite: Begrüßung, heutiges Brotangebot, Rabatt-Hinweis, Werte, Neuigkeiten und Filialen.
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ShopCard from '../components/ShopCard.astro';
+import TodayOnShelf from '../components/TodayOnShelf.astro';
+import { site } from '../config/site';
+import { dayKeys } from '../lib/days';
+import { getShops } from '../lib/shops';
+
+const shops = await getShops();
+const news = (await getCollection('news'))
+  .sort((first, second) => {
+    if (first.data.pinned !== second.data.pinned) {
+      return first.data.pinned ? -1 : 1;
+    }
+    return second.data.date.getTime() - first.data.date.getTime();
+  })
+  .slice(0, 3);
+const renderedNews = await Promise.all(news.map(async (entry) => ({ entry, ...(await render(entry)) })));
+
+const dateFormatter = new Intl.DateTimeFormat('de-DE', { dateStyle: 'long' });
+
+const highlights = [
+  {
+    title: 'Zeit für Geschmack',
+    text: 'Vorteige, eigene Sauerteige und lange Teigruhe – wie zu Opas Zeiten. Das macht unser Brot aromatisch, saftig, länger frisch und bekömmlicher.',
+  },
+  {
+    title: 'Dinkel ist Dinkel',
+    text: 'Wo bei uns Dinkel draufsteht, ist auch Dinkel drin: Alle Dinkelbackwaren backen wir ganz ohne Weizenmehl. Achten Sie auf die blauen Preisschilder!',
+  },
+  {
+    title: 'Auch für Allergiker',
+    text: 'Gluten-, hefe-, laktose- oder weizenfrei – fragen Sie unser Verkaufsteam nach den passenden Backwarenlisten. Glutenfreies Brot backen wir auf Bestellung.',
+  },
+  {
+    title: 'Regional & nachhaltig',
+    text: 'Zutaten möglichst aus der Region, Ökostrom, eine eigene Solaranlage, Abwärmenutzung der Backöfen und ein elektrischer Lieferwagen.',
+  },
+];
+
+// Strukturierte Daten für Suchmaschinen (schema.org/Bakery), je Filiale ein Eintrag.
+const dayOfWeek: Record<(typeof dayKeys)[number], string> = {
+  mon: 'Monday',
+  tue: 'Tuesday',
+  wed: 'Wednesday',
+  thu: 'Thursday',
+  fri: 'Friday',
+  sat: 'Saturday',
+};
+const structuredData = {
+  '@context': 'https://schema.org',
+  '@graph': shops.map(({ id, data }) => ({
+    '@type': 'Bakery',
+    '@id': `${site.url}/#${id}`,
+    name: `${site.name} – ${data.name}`,
+    url: site.url,
+    telephone: data.phone,
+    address: {
+      '@type': 'PostalAddress',
+      streetAddress: data.street,
+      postalCode: data.postcode,
+      addressLocality: data.town,
+      addressCountry: 'DE',
+    },
+    openingHoursSpecification: data.openingHours.map((period) => ({
+      '@type': 'OpeningHoursSpecification',
+      dayOfWeek: period.days.map((day) => dayOfWeek[day]),
+      opens: period.opens,
+      closes: period.closes,
+    })),
+    sameAs: [site.instagram.url],
+  })),
+};
+---
+
+<BaseLayout>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+
+  <section class="hero">
+    <div class="container hero__inner">
+      <p class="eyebrow">{site.tagline}</p>
+      <h1>Handwerklich gebacken in Hüffenhardt &amp; Haßmersheim</h1>
+      <p class="lead">
+        Brot, Brötchen, Kuchen und Torten nach eigenen Rezepten – mehrmals täglich frisch, mit besten,
+        naturbelassenen Zutaten und viel Liebe zum Handwerk.
+      </p>
+      <div class="hero__actions">
+        <a class="button" href="#filialen">Öffnungszeiten</a>
+        <a class="button button--ghost" href="/brotkalender">Brotkalender</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="heute-titel">
+    <div class="container">
+      <p class="eyebrow">Brotkalender</p>
+      <h2 id="heute-titel">Heute frisch im Regal</h2>
+      <TodayOnShelf />
+    </div>
+  </section>
+
+  <section class="discount" aria-labelledby="rabatt-titel">
+    <div class="container discount__inner">
+      <p class="discount__percent" aria-hidden="true">−{site.closingDiscountPercent}&nbsp;%</p>
+      <div>
+        <h2 id="rabatt-titel">Gegen Lebensmittelverschwendung</h2>
+        <p>
+          30 Minuten vor Ladenschluss gibt es alle Brote, Brötchen und Süßstückchen mit{' '}
+          {site.closingDiscountPercent}&nbsp;% Rabatt. In Hüffenhardt werktags ab 16:30 Uhr und samstags ab 11:30
+          Uhr, in Haßmersheim täglich ab 11:30 Uhr.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--crust" aria-labelledby="werte-titel">
+    <div class="container">
+      <p class="eyebrow">Was uns ausmacht</p>
+      <h2 id="werte-titel">Gut Ding will Weile haben</h2>
+      <div class="grid grid--quad">
+        {
+          highlights.map((highlight) => (
+            <article class="card">
+              <h3>{highlight.title}</h3>
+              <p>{highlight.text}</p>
+            </article>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="neuigkeiten-titel">
+    <div class="container">
+      <p class="eyebrow">Aktuelles</p>
+      <h2 id="neuigkeiten-titel">Neuigkeiten aus der Backstube</h2>
+      <div class="news">
+        {
+          renderedNews.map(({ entry, Content }) => (
+            <details class="card news__item" open={entry.data.pinned}>
+              <summary>
+                <time datetime={entry.data.date.toISOString().slice(0, 10)}>
+                  {dateFormatter.format(entry.data.date)}
+                </time>
+                <h3>{entry.data.title}</h3>
+                <p>{entry.data.summary}</p>
+              </summary>
+              <div class="news__body">
+                <Content />
+              </div>
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--crust" id="filialen" aria-labelledby="filialen-titel">
+    <div class="container">
+      <p class="eyebrow">Besuchen Sie uns</p>
+      <h2 id="filialen-titel">Filialen &amp; Öffnungszeiten</h2>
+      <div class="grid">
+        {shops.map((shop) => <ShopCard shop={shop} />)}
+      </div>
+      <p class="hint">An Feiertagen gelten abweichende Öffnungszeiten.</p>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .hero {
+    padding-block: clamp(3.5rem, 12vw, 7rem);
+    background:
+      radial-gradient(circle at 85% 20%, rgb(201 154 63 / 0.22), transparent 55%),
+      linear-gradient(180deg, var(--colour-cream), var(--colour-crust));
+  }
+
+  .hero h1 {
+    max-width: 18ch;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  .discount {
+    background: var(--colour-aubergine);
+    color: #fff;
+    padding-block: 2.5rem;
+  }
+
+  .discount h2 {
+    color: #fff;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+    margin-bottom: 0.4rem;
+  }
+
+  .discount p {
+    margin: 0;
+  }
+
+  .discount__inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1rem 2rem;
+  }
+
+  .discount__percent {
+    font-family: var(--font-heading);
+    font-size: clamp(3rem, 10vw, 4.5rem);
+    font-weight: 700;
+    line-height: 1;
+    color: var(--colour-gold-light);
+  }
+
+  .discount__inner > div {
+    flex: 1 1 20rem;
+  }
+
+  .news {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .news__item summary {
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .news__item summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .news__item summary::after {
+    content: 'Weiterlesen';
+    font-weight: 700;
+    color: var(--colour-aubergine);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .news__item[open] summary::after {
+    content: none;
+  }
+
+  .news__item time {
+    font-size: 0.9rem;
+    color: var(--colour-text-muted);
+  }
+
+  .news__item h3 {
+    margin: 0.2rem 0 0.5rem;
+  }
+
+  .news__body {
+    margin-top: 1rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--colour-crust);
+  }
+
+  .hint {
+    margin-top: 1.5rem;
+    color: var(--colour-text-muted);
+  }
+</style>

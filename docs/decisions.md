@@ -1,0 +1,63 @@
+# Entscheidungsprotokoll
+
+Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. verworfene Alternativen.
+
+---
+
+## 2026-12-01 – Static Site mit Astro statt Baukasten oder CMS
+
+**Entscheidung:** Neuaufbau als statische Website mit Astro und TypeScript (strict).
+
+**Begründung:** Schnell, sicher, wartungsarm, gut für Suchmaschinen, günstig bzw. kostenlos zu hosten. Komponenten wie in modernen Frameworks, aber ohne JavaScript im Browser, wo keins nötig ist.
+
+**Verworfen:**
+- Reines HTML/CSS – zu viel Duplikation (Kopf, Fuß, Öffnungszeiten auf jeder Seite).
+- Eleventy – möglich, aber Template-Sprachen statt Komponenten.
+- SvelteKit / Next.js / Nuxt – überdimensioniert ohne Login, Datenbank oder Shop.
+- WordPress – laufende Update- und Sicherheitspflege.
+
+## 2026-12-01 – Kein CMS, Inhalte als Dateien im Repository
+
+**Entscheidung:** Inhalte liegen als YAML/Markdown in `src/content/` und werden über Astro Content Collections mit Zod-Schemas validiert. Pflege vorerst durch den Entwickler im Code.
+
+**Begründung:** Wunsch des Entwicklers (keine Begeisterung für CMS-Lösungen). Schema-Validierung verhindert, dass fehlerhafte Inhalte live gehen.
+
+**Später möglich:** eigenes Mini-Admin (Formular, das per GitHub-API committet) oder Pflege einzelner Dateien über den GitHub-Webeditor. Die Datenstruktur ist darauf ausgelegt.
+
+## 2026-12-01 – Datenschutzfreundlich ohne Cookie-Banner
+
+**Entscheidung:** Kein Tracking, Schriften selbst gehostet (Fontsource), keine eingebetteten Karten. „Route planen“ ist ein normaler Link zu Google Maps.
+
+**Begründung:** Kein Cookie-Banner nötig, keine Datenübertragung an Dritte beim Seitenaufruf.
+
+## 2026-12-01 – Gestaltung
+
+**Entscheidung:** Mobile-first. Farben aus dem bestehenden Logo: Aubergine (`#5a1e4b`) und Weizengold (`#c99a3f`) auf warmem Creme (`#fbf6ee`) statt des alten schwarzen Hintergrunds. Schriften: Fraunces (Überschriften), Source Sans 3 (Text). Plain CSS mit Custom Properties, kein Tailwind.
+
+## 2026-12-01 – Modell für den Brotkalender
+
+**Entscheidung:** Ein Eintrag pro Backware mit `days: daily` (optional `except`) oder einer Liste von Wochentagen; Einschränkung auf gerade/ungerade Kalenderwochen per `{ day, weeks: even|odd }`. Anzeige alphabetisch sortiert.
+
+**Begründung:** Bildet alle Sonderfälle der alten Seite ab (Knollenbrot außer mittwochs, Buchweizen-/Dinkel-Dreikornbrot donnerstags im Wochenwechsel), ohne Daten zu duplizieren. „Heute im Regal“ und die Kalenderseite nutzen dieselben Daten.
+
+## 2026-12-01 – Zeitlogik im Browser, in deutscher Ortszeit
+
+**Entscheidung:** Öffnungsstatus und „Heute im Regal“ werden im Browser berechnet, immer in der Zeitzone `Europe/Berlin` (über `Intl.DateTimeFormat`), Kalenderwochen nach ISO 8601. Sonntags zeigt „Heute im Regal“ das Montagsangebot.
+
+**Begründung:** Die Seite ist statisch, der Build-Zeitpunkt ist für „heute“ wertlos. Ohne JavaScript bleiben sinnvolle Fallbacks (Hinweis + Link, statische Öffnungszeiten).
+
+**Offen:** Feiertage werden noch nicht berücksichtigt.
+
+## 2026-12-01 – Weiterleitungen alter URLs über das Hosting
+
+**Entscheidung:** 301-Weiterleitungen der alten URLs werden in der Hosting-Konfiguration hinterlegt, nicht über Astros `redirects`.
+
+**Begründung:** Alte und neue URLs unterscheiden sich teils nur in der Groß-/Kleinschreibung (`/Brotkalender` → `/brotkalender`); Astro würde unter Windows beim Build kollidierende Dateien erzeugen.
+
+## 2026-12-01 – URLs ohne Slash am Ende
+
+**Entscheidung:** `trailingSlash: 'never'` und `build.format: 'file'` – Seiten werden als `brotkalender.html` erzeugt und unter `/brotkalender` ausgeliefert.
+
+## 2026-12-01 – Projektdokumentation im Repository
+
+**Entscheidung:** Ordner `docs/` im Repository-Root als dauerhaftes Gedächtnis für Entscheidungen, Kontext und Stolperfallen (siehe [README.md](README.md)).
