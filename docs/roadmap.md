@@ -28,11 +28,14 @@ Stand: 01.12.2026 (abends)
    - [ ] Eigene Seite bzw. Archiv für Neuigkeiten
    - [x] Impressum und Datenschutz (Hosting-Abschnitt im Datenschutz fehlt noch)
    - [x] Mobile Navigation mit Menü-Schaltfläche
-   - [ ] Feiertage im Öffnungsstatus berücksichtigen
+   - [x] Feiertage (Baden-Württemberg) im Öffnungsstatus und bei „Heute im Regal“
+   - [x] Sondertage: Heiligabend und Silvester wie samstags
+   - [ ] Einmalige Ausnahmen (Betriebsurlaub, Brückentage) pflegbar machen
    - [ ] Open-Graph-Bild für Social-Media-Vorschauen
 4. **Pflege-Workflow**
    - [x] README mit Anleitung zur Inhaltspflege
    - [x] CI: Build-Prüfung bei jedem PR (GitHub Actions)
+   - [x] Unit-Tests mit Vitest für Datums-, Feiertags- und Öffnungslogik, in CI eingebunden
    - [ ] Später optional: eigenes Mini-Admin
 5. **Go-live**
    - [ ] Hosting wählen (Netlify / Cloudflare Pages / deutscher Webhoster)
@@ -47,4 +50,5 @@ Stand: 01.12.2026 (abends)
 |---|---|---|
 | `feature/astro-setup` | Astro-Grundgerüst, Startseite, Brotkalender, docs | [PR #1](https://github.com/SirPatschiii/baeckerei-fuerll/pull/1) gemergt |
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
-| `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | in Arbeit |
+| `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
+| `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | PR folgt |

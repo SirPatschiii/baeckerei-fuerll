@@ -75,6 +75,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     <dt>So</dt>
     <dd>geschlossen</dd>
   </dl>
+  <p class="shop__special" data-special-days hidden></p>
 
   <h4>30 % Rabatt kurz vor Ladenschluss</h4>
   <dl class="shop__hours">
@@ -94,16 +95,31 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 </article>
 
 <script>
+  import { specialDayNoticeDaysAhead } from '../config/special-days';
   import { getBerlinMoment } from '../lib/berlin-time';
-  import { describeShopStatus, getShopStatus, type OpeningPeriod } from '../lib/opening-hours';
+  import {
+    describeShopStatus,
+    describeSpecialDays,
+    getShopStatus,
+    getUpcomingSpecialDays,
+    type OpeningPeriod,
+  } from '../lib/opening-hours';
 
   /**
-   * Aktualisiert den Öffnungsstatus aller Filialkarten auf der Seite.
+   * Aktualisiert Öffnungsstatus und Sondertags-Hinweis aller Filialkarten auf der Seite.
+   * Der Hinweis erscheint nur, wenn ein Sondertag (z. B. Heiligabend) bald ansteht.
    */
   function updateShopStatuses(): void {
     const moment = getBerlinMoment();
+    const specialDaysText = describeSpecialDays(getUpcomingSpecialDays(moment.date, specialDayNoticeDaysAhead));
 
     document.querySelectorAll<HTMLElement>('[data-shop-hours]').forEach((card) => {
+      const notice = card.querySelector<HTMLElement>('[data-special-days]');
+      if (notice) {
+        notice.textContent = specialDaysText ?? '';
+        notice.hidden = specialDaysText === undefined;
+      }
+
       const target = card.querySelector<HTMLElement>('[data-shop-status]');
       if (!target) {
         return;
@@ -111,7 +127,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
       const periods = JSON.parse(card.dataset.shopHours ?? '[]') as OpeningPeriod[];
       const status = getShopStatus(periods, moment);
-      target.textContent = describeShopStatus(status, moment);
+      target.textContent = describeShopStatus(status);
       target.dataset.open = String(status.open);
     });
   }
@@ -181,6 +197,12 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
   .shop__hours dd {
     margin: 0;
+  }
+
+  .shop__special {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    color: var(--colour-text-muted);
   }
 
   .shop__route {
