@@ -3,6 +3,7 @@
 // Der Status ("Geöffnet bis …") wird im Browser anhand der deutschen Ortszeit berechnet.
 import type { CollectionEntry } from 'astro:content';
 import { formatDayRange, type DayKey } from '../lib/days';
+import { describeSpecialDays } from '../lib/opening-hours';
 
 interface Props {
   shop: CollectionEntry<'shops'>;
@@ -42,6 +43,7 @@ function groupPeriods(periods: typeof data.openingHours): { days: string; times:
 }
 
 const hourRows = groupPeriods(data.openingHours);
+const specialDaysText = describeSpecialDays();
 const discountRows = data.discountFrom.map((entry) => ({
   days: formatDayRange(entry.days),
   from: `ab ${formatTime(entry.from)} Uhr`,
@@ -75,6 +77,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
     <dt>So</dt>
     <dd>geschlossen</dd>
   </dl>
+  {specialDaysText && <p class="shop__special">{specialDaysText}</p>}
 
   <h4>30 % Rabatt kurz vor Ladenschluss</h4>
   <dl class="shop__hours">
@@ -181,6 +184,12 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
   .shop__hours dd {
     margin: 0;
+  }
+
+  .shop__special {
+    margin: 0.5rem 0 0;
+    font-size: 0.95rem;
+    color: var(--colour-text-muted);
   }
 
   .shop__route {

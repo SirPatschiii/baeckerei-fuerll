@@ -29,7 +29,8 @@ Stand: 01.12.2026 (abends)
    - [x] Impressum und Datenschutz (Hosting-Abschnitt im Datenschutz fehlt noch)
    - [x] Mobile Navigation mit Menü-Schaltfläche
    - [x] Feiertage (Baden-Württemberg) im Öffnungsstatus und bei „Heute im Regal“
-   - [ ] Sonderöffnungszeiten (z. B. Heiligabend, Silvester, Betriebsurlaub) pflegbar machen
+   - [x] Sondertage: Heiligabend und Silvester wie samstags
+   - [ ] Einmalige Ausnahmen (Betriebsurlaub, Brückentage) pflegbar machen
    - [ ] Open-Graph-Bild für Social-Media-Vorschauen
 4. **Pflege-Workflow**
    - [x] README mit Anleitung zur Inhaltspflege
@@ -50,4 +51,4 @@ Stand: 01.12.2026 (abends)
 | `feature/astro-setup` | Astro-Grundgerüst, Startseite, Brotkalender, docs | [PR #1](https://github.com/SirPatschiii/baeckerei-fuerll/pull/1) gemergt |
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
 | `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
-| `feature/public-holidays` | Feiertage BW, Vitest | in Arbeit |
+| `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | PR folgt |

@@ -6,8 +6,11 @@ import { getIsoWeek, type CalendarDate } from './calendar-date';
 import {
   describeShelfDay,
   describeShopStatus,
+  describeSpecialDays,
   findNextOpeningDate,
+  getDayRule,
   getShopStatus,
+  isOpeningDate,
   type OpeningPeriod,
 } from './opening-hours';
 
@@ -71,7 +74,7 @@ describe('Öffnungsstatus', () => {
 
   it('überspringt Weihnachten und den Sonntag', () => {
     // Heiligabend 2026 ist ein Donnerstag, danach folgen zwei Feiertage und ein Sonntag.
-    expect(statusAt('2026-12-24T18:00:00+01:00')).toBe('Geschlossen · öffnet Montag um 6:00 Uhr');
+    expect(statusAt('2026-12-24T18:00:00+01:00')).toBe('Geschlossen (Heiligabend) · öffnet Montag um 6:00 Uhr');
     expect(statusAt('2026-12-25T10:00:00+01:00')).toBe(
       'Feiertag (1. Weihnachtsfeiertag) · öffnet Montag um 6:00 Uhr',
     );
@@ -80,6 +83,31 @@ describe('Öffnungsstatus', () => {
   it('öffnet nicht an einem Feiertag, der auf einen Werktag folgt', () => {
     // Himmelfahrt 2026 ist Donnerstag, 14.05.
     expect(statusAt('2026-05-13T19:00:00+02:00')).toBe('Geschlossen · öffnet Freitag um 6:00 Uhr');
+  });
+});
+
+describe('Sondertage (Heiligabend und Silvester wie samstags)', () => {
+  it('öffnet an Heiligabend zur Samstagszeit', () => {
+    expect(statusAt('2026-12-24T06:15:00+01:00')).toBe('Geschlossen (Heiligabend) · öffnet heute um 6:30 Uhr');
+    expect(statusAt('2026-12-24T10:00:00+01:00')).toBe('Geöffnet bis 12:00 Uhr (Heiligabend)');
+  });
+
+  it('nennt am Vorabend die Samstags-Öffnungszeit', () => {
+    expect(statusAt('2026-12-23T19:00:00+01:00')).toBe('Geschlossen · öffnet morgen um 6:30 Uhr');
+  });
+
+  it('überspringt nach Silvester Neujahr', () => {
+    // Silvester 2026 ist ein Donnerstag, Neujahr ein Freitag (Feiertag).
+    expect(statusAt('2026-12-31T15:00:00+01:00')).toBe('Geschlossen (Silvester) · öffnet Samstag um 6:30 Uhr');
+  });
+
+  it('bleibt geschlossen, wenn Heiligabend auf einen Sonntag fällt', () => {
+    expect(getDayRule({ year: 2028, month: 12, day: 24 })).toEqual({ hoursDay: 'sun' });
+    expect(isOpeningDate({ year: 2028, month: 12, day: 24 })).toBe(false);
+  });
+
+  it('beschreibt die Sondertage für die Anzeige', () => {
+    expect(describeSpecialDays()).toBe('Heiligabend (24.12.) und Silvester (31.12.): wie samstags');
   });
 });
 

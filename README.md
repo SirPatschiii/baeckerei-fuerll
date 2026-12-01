@@ -28,6 +28,7 @@ Alle Inhalte liegen als Dateien in `src/content/` und werden beim Build gegen ei
 | Sortiment (Beschreibungen, Eigenschaften) | `src/content/products/*.md` (eine Datei pro Produkt, Backtage über `calendar`) |
 | Impressum-Angaben | `src/config/site.ts` (`legal`) |
 | Name, Instagram, Stand des Brotkalenders | `src/config/site.ts` |
+| Sondertage (z. B. Heiligabend wie samstags) | `src/config/special-days.ts` |
 
 Eine neue Meldung ist eine neue Markdown-Datei mit diesem Kopf:
 
