@@ -29,6 +29,7 @@ Stand: 01.12.2026
    - [ ] Open-Graph-Bild für Social-Media-Vorschauen
 4. **Pflege-Workflow**
    - [x] README mit Anleitung zur Inhaltspflege
+   - [x] CI: Build-Prüfung bei jedem PR (GitHub Actions)
    - [ ] Später optional: eigenes Mini-Admin
 5. **Go-live**
    - [ ] Hosting wählen (Netlify / Cloudflare Pages / deutscher Webhoster)
@@ -41,4 +42,5 @@ Stand: 01.12.2026
 
 | Branch | Inhalt | Status |
 |---|---|---|
-| `feature/astro-setup` | Astro-Grundgerüst, Startseite, Brotkalender, docs | in Arbeit, PR noch nicht erstellt |
+| `feature/astro-setup` | Astro-Grundgerüst, Startseite, Brotkalender, docs | [PR #1](https://github.com/SirPatschiii/baeckerei-fuerll/pull/1) offen |
+| `ci/build-check` | GitHub-Actions-Workflow für den Build | basiert auf `feature/astro-setup`, PR folgt |

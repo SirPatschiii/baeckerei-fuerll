@@ -61,3 +61,9 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 ## 2026-12-01 – Projektdokumentation im Repository
 
 **Entscheidung:** Ordner `docs/` im Repository-Root als dauerhaftes Gedächtnis für Entscheidungen, Kontext und Stolperfallen (siehe [README.md](README.md)).
+
+## 2026-12-01 – CI mit GitHub Actions
+
+**Entscheidung:** Workflow `.github/workflows/ci.yml` führt bei jedem Pull Request und jedem Push auf `main` `npm ci` und `npm run build` aus (Typprüfung, Schema-Validierung der Inhalte, Build). Node-Version zentral in `.node-version` (26), wird von CI und fnm gleichermaßen gelesen.
+
+**Begründung:** Fehler in Code oder Inhaltsdateien fallen vor dem Merge auf, nicht erst beim Deployment. Deployment ist bewusst noch nicht Teil des Workflows, da das Hosting noch nicht gewählt ist.
