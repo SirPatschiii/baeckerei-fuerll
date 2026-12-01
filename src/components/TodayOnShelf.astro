@@ -1,7 +1,7 @@
 ---
 // "Heute frisch im Regal": zeigt die Backwaren des aktuellen Tages aus dem Brotkalender.
 // Ohne JavaScript bleibt ein Hinweis mit Link auf den vollständigen Brotkalender stehen.
-// Sonntags (geschlossen) wird das Angebot vom Montag angezeigt.
+// Sonntags und an Feiertagen (geschlossen) wird das Angebot des nächsten Öffnungstags angezeigt.
 import { getCollection } from 'astro:content';
 import { sortByName, type CalendarItem } from '../lib/bread-calendar';
 
@@ -31,26 +31,32 @@ const specials = items.filter((item) => item.days !== 'daily');
 <script>
   import { getBerlinMoment } from '../lib/berlin-time';
   import { isAvailableOn, type CalendarItem } from '../lib/bread-calendar';
-  import { dayLabels, isOpeningDay } from '../lib/days';
+  import { getIsoWeek, getWeekday } from '../lib/calendar-date';
+  import { isOpeningDay } from '../lib/days';
+  import { describeShelfDay, findNextOpeningDate } from '../lib/opening-hours';
 
   /**
-   * Füllt die Liste "Heute frisch im Regal" mit den Backwaren des aktuellen Tages.
+   * Füllt die Liste "Heute frisch im Regal" mit den Backwaren des aktuellen
+   * bzw. nächsten Öffnungstags.
    * @param container Wurzelelement der Komponente
    */
   function renderToday(container: HTMLElement): void {
     const items = JSON.parse(container.dataset.todayCalendar ?? '[]') as CalendarItem[];
     const moment = getBerlinMoment();
+    const target = findNextOpeningDate(moment.date, true);
+    if (!target) {
+      return;
+    }
 
-    // Sonntags geschlossen: stattdessen das Angebot vom Montag zeigen (Kalenderwoche +1).
-    const isSunday = !isOpeningDay(moment.day);
-    const day = isOpeningDay(moment.day) ? moment.day : 'mon';
-    const isoWeek = isSunday ? moment.isoWeek + 1 : moment.isoWeek;
+    const day = getWeekday(target);
+    if (!isOpeningDay(day)) {
+      return;
+    }
+    const isoWeek = getIsoWeek(target);
 
     const heading = container.querySelector<HTMLElement>('[data-today-heading]');
     if (heading) {
-      heading.textContent = isSunday
-        ? 'Sonntags haben wir geschlossen. Morgen, am Montag, gibt es zusätzlich:'
-        : `Heute, am ${dayLabels[day]}, gibt es zusätzlich:`;
+      heading.textContent = describeShelfDay(moment.date, target);
     }
 
     for (const category of ['bread', 'roll'] as const) {

@@ -35,5 +35,8 @@ jobs:
       - name: Abhängigkeiten installieren
         run: npm ci
 
+      - name: Tests
+        run: npm test
+
       - name: Typprüfung und Build
         run: npm run build

@@ -11,6 +11,7 @@ Bei jedem Pull Request prüft GitHub Actions automatisch, ob die Seite fehlerfre
 ```sh
 npm install      # Abhängigkeiten installieren
 npm run dev      # Entwicklungsserver unter http://localhost:4321
+npm test         # Unit-Tests (Vitest)
 npm run build    # Typprüfung und Build nach dist/
 npm run preview  # gebaute Seite lokal ansehen
 ```

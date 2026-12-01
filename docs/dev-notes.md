@@ -42,6 +42,12 @@ Technische Hinweise und Stolperfallen, die man sonst nur durch Ausprobieren wied
 
 ## CI
 
-- Workflow: `.github/workflows/ci.yml` (Node aus `.node-version`, `npm ci`, `npm run build`).
+- Workflow: `.github/workflows/ci.yml` (Node aus `.node-version`, `npm ci`, `npm test`, `npm run build`).
 - `npm ci` schlägt fehl, wenn `package-lock.json` nicht zu `package.json` passt – nach Änderungen an Abhängigkeiten immer die Lock-Datei mit committen.
 - Die GitHub-CLI (`gh`) ist installiert und angemeldet; PRs können per `gh pr create` erstellt werden.
+
+## Tests
+
+- `npm test` (einmalig) bzw. `npx vitest` (Watch-Modus). Testdateien liegen als `*.test.ts` neben dem Code in `src/lib/`.
+- Zeitabhängige Logik nimmt Datum bzw. `BerlinMoment` als Parameter entgegen, statt intern `new Date()` aufzurufen – so lässt sie sich mit festen Zeitpunkten testen (z. B. `getBerlinMoment(new Date('2026-12-25T10:00:00+01:00'))`).
+- Datumsrechnung über `src/lib/calendar-date.ts` (Kalenderdatum ohne Zeitzone, intern UTC), nie mit lokalen `Date`-Methoden.

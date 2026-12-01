@@ -111,7 +111,7 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 
       const periods = JSON.parse(card.dataset.shopHours ?? '[]') as OpeningPeriod[];
       const status = getShopStatus(periods, moment);
-      target.textContent = describeShopStatus(status, moment);
+      target.textContent = describeShopStatus(status);
       target.dataset.open = String(status.open);
     });
   }

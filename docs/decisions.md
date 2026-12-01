@@ -46,7 +46,7 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 **Begründung:** Die Seite ist statisch, der Build-Zeitpunkt ist für „heute“ wertlos. Ohne JavaScript bleiben sinnvolle Fallbacks (Hinweis + Link, statische Öffnungszeiten).
 
-**Offen:** Feiertage werden noch nicht berücksichtigt.
+**Offen:** Feiertage werden noch nicht berücksichtigt. → erledigt, siehe Eintrag „Feiertage Baden-Württemberg“.
 
 ## 2026-12-01 – Weiterleitungen alter URLs über das Hosting
 
@@ -95,3 +95,17 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 ## 2026-12-01 – Mobile Navigation
 
 **Entscheidung:** Unter 60rem Breite klappt die Navigation über eine „Menü“-Schaltfläche auf (`aria-expanded`, CSS `:has()`). Ohne JavaScript bleibt die Navigation dauerhaft sichtbar.
+
+## 2026-12-01 – Feiertage Baden-Württemberg: geschlossen
+
+**Entscheidung:** An den gesetzlichen Feiertagen in Baden-Württemberg (inkl. Heilige Drei Könige, Fronleichnam, Allerheiligen) gelten beide Filialen als geschlossen. Die Feiertage werden im Code berechnet (`src/lib/holidays.ts`, Osterformel nach Meeus/Jones/Butcher), nicht gepflegt. Öffnungsstatus und „Heute frisch im Regal“ springen auf den nächsten regulären Öffnungstag. Heiligabend und Silvester sind keine gesetzlichen Feiertage und gelten als normale Tage.
+
+**Annahme:** Die Bäckerei hat an allen gesetzlichen Feiertagen geschlossen – mit dem Inhaber bestätigen.
+
+**Später:** Sonderöffnungszeiten (verkürzte Zeiten an Heiligabend/Silvester, Betriebsurlaub) als pflegbare Daten.
+
+## 2026-12-01 – Unit-Tests mit Vitest
+
+**Entscheidung:** Vitest für reine Logik in `src/lib/` (Testdateien `*.test.ts` direkt daneben). `npm test` läuft in der CI vor dem Build.
+
+**Begründung:** Datums- und Feiertagslogik ist fehleranfällig (Ostern, Kalenderwochen, Jahreswechsel, Sommerzeit) und im Browser schlecht manuell zu prüfen.

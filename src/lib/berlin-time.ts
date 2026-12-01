@@ -1,9 +1,11 @@
-// Ermittlung von Wochentag, Uhrzeit und Kalenderwoche in deutscher Ortszeit,
+// Ermittlung von Datum, Wochentag, Uhrzeit und Kalenderwoche in deutscher Ortszeit,
 // unabhängig von der Zeitzone des Geräts, auf dem die Seite angezeigt wird.
 
-import { allDayKeys, type AnyDayKey } from './days';
+import { getIsoWeek, getWeekday, type CalendarDate } from './calendar-date';
+import type { AnyDayKey } from './days';
 
 export interface BerlinMoment {
+  date: CalendarDate;
   day: AnyDayKey;
   minutes: number;
   isoWeek: number;
@@ -30,40 +32,22 @@ export function timeToMinutes(time: string): number {
 }
 
 /**
- * Berechnet die ISO-Kalenderwoche (Woche beginnt montags, KW 1 enthält den ersten Donnerstag).
- * @param year Jahr
- * @param month Monat (1–12)
- * @param day Tag des Monats
- * @returns Kalenderwoche (1–53)
+ * Liefert Datum, Wochentag, Uhrzeit und Kalenderwoche eines Zeitpunkts in deutscher Ortszeit.
+ * @param instant Zeitpunkt, standardmäßig jetzt
+ * @returns Datum, Wochentag, Minuten seit Mitternacht und ISO-Kalenderwoche
  */
-export function getIsoWeek(year: number, month: number, day: number): number {
-  const date = new Date(Date.UTC(year, month - 1, day));
-  // Auf den Donnerstag derselben Woche verschieben, dieser bestimmt das Jahr der Woche.
-  const weekday = date.getUTCDay() || 7;
-  date.setUTCDate(date.getUTCDate() + 4 - weekday);
-  const yearStart = new Date(Date.UTC(date.getUTCFullYear(), 0, 1));
-  return Math.ceil(((date.getTime() - yearStart.getTime()) / 86_400_000 + 1) / 7);
-}
-
-/**
- * Liefert Wochentag, Uhrzeit und Kalenderwoche eines Zeitpunkts in deutscher Ortszeit.
- * @param date Zeitpunkt, standardmäßig jetzt
- * @returns Wochentag, Minuten seit Mitternacht und ISO-Kalenderwoche
- */
-export function getBerlinMoment(date: Date = new Date()): BerlinMoment {
+export function getBerlinMoment(instant: Date = new Date()): BerlinMoment {
   const parts = Object.fromEntries(
-    berlinFormatter.formatToParts(date).map((part) => [part.type, part.value]),
+    berlinFormatter.formatToParts(instant).map((part) => [part.type, part.value]),
   ) as Record<string, string>;
 
-  const year = Number(parts.year);
-  const month = Number(parts.month);
-  const dayOfMonth = Number(parts.day);
-  const weekdayIndex = new Date(Date.UTC(year, month - 1, dayOfMonth)).getUTCDay();
+  const date: CalendarDate = { year: Number(parts.year), month: Number(parts.month), day: Number(parts.day) };
 
   return {
-    day: allDayKeys[weekdayIndex],
+    date,
+    day: getWeekday(date),
     minutes: Number(parts.hour) * 60 + Number(parts.minute),
-    isoWeek: getIsoWeek(year, month, dayOfMonth),
+    isoWeek: getIsoWeek(date),
   };
 }
 
