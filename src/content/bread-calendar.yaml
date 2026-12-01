@@ -1,0 +1,186 @@
+# Brot- und Brötchenkalender (Stand: 01.2025, siehe src/config/site.ts).
+#
+# category: bread (Brot) oder roll (Brötchen)
+# days:     daily (täglich) oder eine Liste von Wochentagen (mon, tue, wed, thu, fri, sat).
+#           Nur in geraden/ungeraden Kalenderwochen: { day: thu, weeks: even }
+# except:   Ausnahmen bei "daily", z. B. [wed]
+# variants: Sorten bzw. Belag, wird hinter dem Namen angezeigt
+# note:     kurzer Hinweis, z. B. "hefefrei" oder "auf Bestellung"
+#
+# Auf der Website werden die Einträge alphabetisch sortiert angezeigt.
+
+# --- Brot: täglich ---
+- id: besenbrot
+  name: Besenbrot
+  category: bread
+  days: daily
+  note: 1 kg
+- id: krustenbrot
+  name: Krustenbrot
+  category: bread
+  days: daily
+- id: mini-besenbrot
+  name: Mini-Besenbrot
+  category: bread
+  days: daily
+- id: weizenbaguette
+  name: Weizenbaguette
+  category: bread
+  days: daily
+- id: knollenbrot
+  name: Knollenbrot
+  category: bread
+  days: daily
+  except: [wed]
+
+# --- Brot: an bestimmten Tagen ---
+- id: dinkelvollkornbrot
+  name: Dinkelvollkornbrot
+  category: bread
+  days: [mon]
+- id: buchweizenbrot
+  name: Buchweizenbrot
+  category: bread
+  days: [mon, { day: thu, weeks: even }]
+- id: vier-korn-urstueck
+  name: 4-Korn-Urstück
+  category: bread
+  days: [mon, thu]
+- id: dinkel-dreikornbrot
+  name: Dinkel-Dreikornbrot
+  category: bread
+  days: [tue, { day: thu, weeks: odd }]
+- id: dinkel-sommerbrot
+  name: Dinkel-Sommerbrot
+  category: bread
+  days: [tue, fri]
+- id: bauernbrot
+  name: Bauernbrot
+  category: bread
+  days: [tue, sat]
+- id: vollkorn-urlaib
+  name: Vollkorn-Urlaib
+  category: bread
+  days: [wed, sat]
+- id: dinkel-kartoffelbrot-500
+  name: Dinkel-Kartoffelbrot
+  category: bread
+  days: [wed]
+  note: 500 g
+- id: emmer-urkornbrot
+  name: Emmer-Urkornbrot
+  category: bread
+  days: [wed, sat]
+- id: dinkel-kartoffelbrot-750
+  name: Dinkel-Kartoffelbrot
+  category: bread
+  days: [fri]
+  note: 750 g, hefefrei
+- id: pane-vegan
+  name: Pane Vegan
+  category: bread
+  days: [fri, sat]
+- id: zwirbelstange
+  name: Zwirbelstange
+  category: bread
+  days: [sat]
+- id: gewuerzstange
+  name: Gewürzstange
+  category: bread
+  days: [sat]
+- id: mohnkapsel
+  name: Mohnkapsel
+  category: bread
+  days: [sat]
+- id: milchkapsel
+  name: Milchkapsel
+  category: bread
+  days: [sat]
+- id: dinkelbaguette-dunkel
+  name: Dinkelbaguette „dunkel“
+  category: bread
+  days: [sat]
+- id: dinkelkruste
+  name: Dinkelkruste
+  category: bread
+  days: [sat]
+
+# --- Brötchen: täglich ---
+- id: kipf-tafelweck
+  name: Kipf oder Tafelweck
+  category: roll
+  days: daily
+- id: laugenweck
+  name: Laugenweck
+  category: roll
+  days: daily
+- id: brezel
+  name: Brezeln
+  category: roll
+  days: daily
+- id: baguetteweck
+  name: Baguetteweck
+  category: roll
+  days: daily
+- id: kraecker
+  name: Kräcker
+  category: roll
+  days: daily
+  variants: Mohn, Sesam oder gemischt mit Kümmel und Salz
+- id: roeggeli
+  name: Röggeli
+  category: roll
+  days: daily
+- id: dinkelkrustis
+  name: Dinkelkrustis
+  category: roll
+  days: daily
+- id: dinkellaugenzoepfle
+  name: Dinkellaugenzöpfle
+  category: roll
+  days: daily
+  variants: Sesam, Käse oder Salz
+
+# --- Brötchen: an bestimmten Tagen ---
+- id: kifferkruestchen
+  name: Kifferkrüstchen
+  category: roll
+  days: [mon, wed, fri, sat]
+- id: emmerle
+  name: Emmerle
+  category: roll
+  days: [mon, wed, fri]
+- id: bauernweck
+  name: Bauernweck
+  category: roll
+  days: [tue, thu, sat]
+- id: kuerbiskernbroetchen
+  name: Kürbiskernbrötchen
+  category: roll
+  days: [tue, thu, sat]
+- id: sonnenblumenbroetchen
+  name: Sonnenblumenbrötchen
+  category: roll
+  days: [tue, thu, sat]
+- id: milchbroetchen
+  name: Milchbrötchen
+  category: roll
+  days: [sat]
+- id: dinkelseelen
+  name: Dinkelseelen
+  category: roll
+  days: [sat]
+  variants: Sesam, Pfefferkruste, Kümmel-Salz, Mohn oder Sonnenblumenkerne
+- id: mohn-sesamzoepfle
+  name: Mohn-/Sesamzöpfle
+  category: roll
+  days: [sat]
+- id: kaeseweck
+  name: Käseweck
+  category: roll
+  days: [sat]
+- id: doppelweck
+  name: Doppelweck
+  category: roll
+  days: [sat]
+  note: auf Bestellung

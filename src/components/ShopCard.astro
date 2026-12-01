@@ -1,0 +1,190 @@
+---
+// Karte einer Filiale: Adresse, Telefon, Öffnungszeiten, Rabattzeiten und Live-Status.
+// Der Status ("Geöffnet bis …") wird im Browser anhand der deutschen Ortszeit berechnet.
+import type { CollectionEntry } from 'astro:content';
+import { formatDayRange, type DayKey } from '../lib/days';
+
+interface Props {
+  shop: CollectionEntry<'shops'>;
+}
+
+const { shop } = Astro.props;
+const { data } = shop;
+
+/**
+ * Formatiert eine Uhrzeit "06:00" als "6:00".
+ * @param time Uhrzeit im Format HH:MM
+ * @returns Uhrzeit ohne führende Null
+ */
+function formatTime(time: string): string {
+  return time.replace(/^0/, '');
+}
+
+/**
+ * Fasst Öffnungszeiträume mit identischen Wochentagen zu einer Zeile zusammen.
+ * @param periods Öffnungszeiträume der Filiale
+ * @returns Zeilen mit Tagesangabe und Uhrzeiten
+ */
+function groupPeriods(periods: typeof data.openingHours): { days: string; times: string }[] {
+  const groups = new Map<string, { days: DayKey[]; times: string[] }>();
+
+  for (const period of periods) {
+    const key = period.days.join(',');
+    const group = groups.get(key) ?? { days: period.days, times: [] };
+    group.times.push(`${formatTime(period.opens)} – ${formatTime(period.closes)}`);
+    groups.set(key, group);
+  }
+
+  return [...groups.values()].map((group) => ({
+    days: formatDayRange(group.days),
+    times: `${group.times.join(' und ')} Uhr`,
+  }));
+}
+
+const hourRows = groupPeriods(data.openingHours);
+const discountRows = data.discountFrom.map((entry) => ({
+  days: formatDayRange(entry.days),
+  from: `ab ${formatTime(entry.from)} Uhr`,
+}));
+const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(
+  `Bäckerei Fürll, ${data.street}, ${data.postcode} ${data.town}`,
+)}`;
+---
+
+<article class="card shop" data-shop-hours={JSON.stringify(data.openingHours)}>
+  <p class="eyebrow">{data.kind === 'main' ? 'Hauptgeschäft' : 'Filiale'}</p>
+  <h3>{data.town}</h3>
+  <p class="shop__status" data-shop-status aria-live="polite"></p>
+
+  <address>
+    {data.street}<br />
+    {data.postcode} {data.town}<br />
+    <a href={`tel:${data.phone.replace(/\s/g, '')}`}>Tel. {data.phone}</a>
+  </address>
+
+  <h4>Öffnungszeiten</h4>
+  <dl class="shop__hours">
+    {
+      hourRows.map((row) => (
+        <>
+          <dt>{row.days}</dt>
+          <dd>{row.times}</dd>
+        </>
+      ))
+    }
+    <dt>So</dt>
+    <dd>geschlossen</dd>
+  </dl>
+
+  <h4>30 % Rabatt kurz vor Ladenschluss</h4>
+  <dl class="shop__hours">
+    {
+      discountRows.map((row) => (
+        <>
+          <dt>{row.days}</dt>
+          <dd>{row.from}</dd>
+        </>
+      ))
+    }
+  </dl>
+
+  <a class="button button--ghost shop__route" href={mapsUrl} rel="noopener" target="_blank">
+    Route planen
+  </a>
+</article>
+
+<script>
+  import { getBerlinMoment } from '../lib/berlin-time';
+  import { describeShopStatus, getShopStatus, type OpeningPeriod } from '../lib/opening-hours';
+
+  /**
+   * Aktualisiert den Öffnungsstatus aller Filialkarten auf der Seite.
+   */
+  function updateShopStatuses(): void {
+    const moment = getBerlinMoment();
+
+    document.querySelectorAll<HTMLElement>('[data-shop-hours]').forEach((card) => {
+      const target = card.querySelector<HTMLElement>('[data-shop-status]');
+      if (!target) {
+        return;
+      }
+
+      const periods = JSON.parse(card.dataset.shopHours ?? '[]') as OpeningPeriod[];
+      const status = getShopStatus(periods, moment);
+      target.textContent = describeShopStatus(status, moment);
+      target.dataset.open = String(status.open);
+    });
+  }
+
+  updateShopStatuses();
+  setInterval(updateShopStatuses, 60_000);
+</script>
+
+<style>
+  .shop {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .shop h3 {
+    margin-bottom: 0.25rem;
+  }
+
+  .shop h4 {
+    margin: 1.25rem 0 0.4rem;
+    font-size: 0.95rem;
+    color: var(--colour-text-muted);
+  }
+
+  address {
+    font-style: normal;
+  }
+
+  .shop__status {
+    min-height: 1.6em;
+    font-weight: 700;
+  }
+
+  .shop__status::before {
+    content: '';
+    display: inline-block;
+    width: 0.6em;
+    height: 0.6em;
+    margin-right: 0.45em;
+    border-radius: 50%;
+    background: currentColor;
+    vertical-align: 0.05em;
+  }
+
+  .shop__status:empty::before {
+    display: none;
+  }
+
+  .shop__status[data-open='true'] {
+    color: var(--colour-open);
+  }
+
+  .shop__status[data-open='false'] {
+    color: var(--colour-closed);
+  }
+
+  .shop__hours {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 0.2rem 1rem;
+    margin: 0;
+  }
+
+  .shop__hours dt {
+    font-weight: 700;
+  }
+
+  .shop__hours dd {
+    margin: 0;
+  }
+
+  .shop__route {
+    align-self: flex-start;
+    margin-top: 1.5rem;
+  }
+</style>

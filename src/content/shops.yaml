@@ -1,0 +1,44 @@
+# Filialen der Bäckerei-Konditorei Fürll.
+# Wochentage: mon, tue, wed, thu, fri, sat – Uhrzeiten im Format HH:MM.
+# discountFrom: ab wann es 30 % Rabatt auf Brot, Brötchen und Süßstückchen gibt.
+
+- id: hueffenhardt
+  name: Hauptgeschäft Hüffenhardt
+  kind: main
+  street: Hauptstraße 32
+  postcode: '74928'
+  town: Hüffenhardt
+  phone: 06268 223
+  openingHours:
+    - days: [mon, tue, wed, thu, fri]
+      opens: '06:00'
+      closes: '12:00'
+    - days: [mon, tue, wed, thu, fri]
+      opens: '14:30'
+      closes: '17:00'
+    - days: [sat]
+      opens: '06:30'
+      closes: '12:00'
+  discountFrom:
+    - days: [mon, tue, wed, thu, fri]
+      from: '16:30'
+    - days: [sat]
+      from: '11:30'
+
+- id: hassmersheim
+  name: Filiale Haßmersheim
+  kind: branch
+  street: Theodor-Heuss-Straße 20
+  postcode: '74855'
+  town: Haßmersheim
+  phone: 06266 7788
+  openingHours:
+    - days: [mon, tue, wed, thu, fri]
+      opens: '06:00'
+      closes: '12:00'
+    - days: [sat]
+      opens: '06:30'
+      closes: '12:00'
+  discountFrom:
+    - days: [mon, tue, wed, thu, fri, sat]
+      from: '11:30'

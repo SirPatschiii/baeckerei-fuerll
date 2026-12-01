@@ -1,0 +1,160 @@
+---
+// Brotkalender: welche Brote und Brötchen es täglich und an welchem Wochentag zusätzlich gibt.
+import { getCollection } from 'astro:content';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { site } from '../config/site';
+import { dayKeys, dayLabels, type DayKey } from '../lib/days';
+import { getExceptHint, getWeekHint, groupCalendar, type CalendarItem } from '../lib/bread-calendar';
+
+const entries = await getCollection('breadCalendar');
+const items: CalendarItem[] = entries.map(({ id, data }) => ({ id, ...data }));
+const { daily, byDay } = groupCalendar(items);
+
+/**
+ * Baut die Zusatzangaben eines Eintrags (Sorten, Hinweis, Wochen-Einschränkung) zusammen.
+ * @param item Eintrag aus dem Brotkalender
+ * @param day Wochentag, für den die Angaben gelten
+ * @returns Zusatzangaben, kommagetrennt, oder leerer Text
+ */
+function getDetails(item: CalendarItem, day?: DayKey): string {
+  return [item.variants, item.note, getExceptHint(item), day ? getWeekHint(item, day) : undefined]
+    .filter(Boolean)
+    .join(', ');
+}
+
+const categories = [
+  { key: 'bread', label: 'Brot' },
+  { key: 'roll', label: 'Brötchen' },
+] as const;
+---
+
+<BaseLayout
+  title="Brotkalender"
+  description="Wann gibt es welches Brot und welche Brötchen? Der Brotkalender der Bäckerei-Konditorei Fürll."
+>
+  <section class="section">
+    <div class="container">
+      <p class="eyebrow">Brotkalender</p>
+      <h1>Wann gibt es welches Brot?</h1>
+      <p class="lead">
+        Damit unser Sortiment abwechslungsreich bleibt, backen wir nicht alle Sorten täglich. Hier sehen Sie, was
+        es jeden Tag gibt – und was an welchem Wochentag zusätzlich ins Regal kommt.
+      </p>
+
+      <h2 class="calendar__title">Jeden Tag</h2>
+      <div class="grid">
+        {
+          categories.map((category) => (
+            <article class="card">
+              <h3>{category.label}</h3>
+              <ul>
+                {daily
+                  .filter((item) => item.category === category.key)
+                  .map((item) => {
+                    const details = getDetails(item);
+                    return (
+                      <li>
+                        {item.name}
+                        {details && <span class="details"> ({details})</span>}
+                      </li>
+                    );
+                  })}
+              </ul>
+            </article>
+          ))
+        }
+      </div>
+
+      <h2 class="calendar__title">Zusätzlich an diesen Tagen</h2>
+      <div class="grid">
+        {
+          dayKeys.map((day) => (
+            <article class="card" data-calendar-day={day}>
+              <h3>{dayLabels[day]}</h3>
+              {categories.map((category) => {
+                const dayItems = byDay[day].filter((item) => item.category === category.key);
+                return (
+                  dayItems.length > 0 && (
+                    <>
+                      <h4>{category.label}</h4>
+                      <ul>
+                        {dayItems.map((item) => {
+                          const details = getDetails(item, day);
+                          return (
+                            <li>
+                              {item.name}
+                              {details && <span class="details"> ({details})</span>}
+                            </li>
+                          );
+                        })}
+                      </ul>
+                    </>
+                  )
+                );
+              })}
+            </article>
+          ))
+        }
+      </div>
+
+      <p class="hint">
+        Stand: {site.breadCalendarAsOf}. Ohne Gewähr, Änderungen vorbehalten – insbesondere vor Feiertagen.
+      </p>
+    </div>
+  </section>
+</BaseLayout>
+
+<script>
+  import { getBerlinMoment } from '../lib/berlin-time';
+
+  /**
+   * Hebt die Karte des heutigen Wochentags hervor.
+   */
+  function highlightToday(): void {
+    const { day } = getBerlinMoment();
+    document.querySelector<HTMLElement>(`[data-calendar-day="${day}"]`)?.setAttribute('data-today', '');
+  }
+
+  highlightToday();
+</script>
+
+<style>
+  .calendar__title {
+    margin-top: 2.5rem;
+    font-size: clamp(1.4rem, 3vw, 1.8rem);
+  }
+
+  h4 {
+    margin: 1rem 0 0.3rem;
+    font-size: 0.95rem;
+    color: var(--colour-text-muted);
+  }
+
+  ul {
+    margin: 0;
+    padding-left: 1.1rem;
+  }
+
+  li::marker {
+    color: var(--colour-gold);
+  }
+
+  .details {
+    color: var(--colour-text-muted);
+    font-size: 0.95em;
+  }
+
+  [data-today] {
+    outline: 3px solid var(--colour-gold);
+  }
+
+  [data-today] h3::after {
+    content: ' · heute';
+    color: var(--colour-gold);
+  }
+
+  .hint {
+    margin-top: 2rem;
+    color: var(--colour-text-muted);
+  }
+</style>
