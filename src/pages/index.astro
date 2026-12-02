@@ -1,5 +1,6 @@
 ---
 // Startseite: Begrüßung, heutiges Brotangebot, Rabatt-Hinweis, Werte, Neuigkeiten und Filialen.
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import ShopCard from '../components/ShopCard.astro';
@@ -7,6 +8,7 @@ import TodayOnShelf from '../components/TodayOnShelf.astro';
 import { site } from '../config/site';
 import { dayKeys } from '../lib/days';
 import { getShops } from '../lib/shops';
+import logoSquare from '../assets/logo/logo-square.png';
 
 const shops = await getShops();
 const news = (await getCollection('news'))
@@ -84,15 +86,20 @@ const structuredData = {
 
   <section class="hero">
     <div class="container hero__inner">
-      <p class="eyebrow">{site.tagline}</p>
-      <h1>Handwerklich gebacken in Hüffenhardt &amp; Haßmersheim</h1>
-      <p class="lead">
-        Brot, Brötchen, Kuchen und Torten nach eigenen Rezepten – mehrmals täglich frisch, mit besten,
-        naturbelassenen Zutaten und viel Liebe zum Handwerk.
-      </p>
-      <div class="hero__actions">
-        <a class="button" href="#filialen">Öffnungszeiten</a>
-        <a class="button button--ghost" href="/brotkalender">Brotkalender</a>
+      <div class="hero__text">
+        <p class="eyebrow">{site.tagline}</p>
+        <h1>Handwerklich gebacken in Hüffenhardt &amp; Haßmersheim</h1>
+        <p class="lead">
+          Brot, Brötchen, Kuchen und Torten nach eigenen Rezepten – mehrmals täglich frisch, mit besten,
+          naturbelassenen Zutaten und viel Liebe zum Handwerk.
+        </p>
+        <div class="hero__actions">
+          <a class="button" href="#filialen">Öffnungszeiten</a>
+          <a class="button button--ghost" href="/brotkalender">Brotkalender</a>
+        </div>
+      </div>
+      <div class="hero__logo">
+        <Image src={logoSquare} alt="" width={360} densities={[1, 2]} loading="eager" />
       </div>
     </div>
   </section>
@@ -119,7 +126,7 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="section section--crust" aria-labelledby="werte-titel">
+  <section class="section section--muted" aria-labelledby="werte-titel">
     <div class="container">
       <p class="eyebrow">Was uns ausmacht</p>
       <h2 id="werte-titel">Gut Ding will Weile haben</h2>
@@ -162,7 +169,7 @@ const structuredData = {
     </div>
   </section>
 
-  <section class="section section--crust" id="filialen" aria-labelledby="filialen-titel">
+  <section class="section section--muted" id="filialen" aria-labelledby="filialen-titel">
     <div class="container">
       <p class="eyebrow">Besuchen Sie uns</p>
       <h2 id="filialen-titel">Filialen &amp; Öffnungszeiten</h2>
@@ -177,9 +184,35 @@ const structuredData = {
 <style>
   .hero {
     padding-block: clamp(3.5rem, 12vw, 7rem);
-    background:
-      radial-gradient(circle at 85% 20%, rgb(201 154 63 / 0.22), transparent 55%),
-      linear-gradient(180deg, var(--colour-cream), var(--colour-crust));
+    background: linear-gradient(180deg, var(--colour-bg), var(--colour-bg-muted));
+  }
+
+  .hero__inner {
+    display: grid;
+    gap: 2rem;
+    align-items: center;
+  }
+
+  /* Logo nur auf breiten Bildschirmen; auf dem Handy steht es bereits in der Kopfzeile. */
+  .hero__logo {
+    display: none;
+  }
+
+  @media (min-width: 56rem) {
+    .hero__inner {
+      grid-template-columns: 1fr auto;
+    }
+
+    .hero__logo {
+      display: block;
+      padding: 1rem;
+      border-radius: var(--radius);
+      background: var(--colour-logo-plate);
+    }
+
+    .hero__logo img {
+      width: clamp(14rem, 25vw, 20rem);
+    }
   }
 
   .hero h1 {
@@ -194,13 +227,13 @@ const structuredData = {
   }
 
   .discount {
-    background: var(--colour-aubergine);
-    color: #fff;
+    background: var(--colour-accent);
+    color: var(--colour-on-accent);
     padding-block: 2.5rem;
   }
 
   .discount h2 {
-    color: #fff;
+    color: var(--colour-on-accent);
     font-size: clamp(1.4rem, 3vw, 1.8rem);
     margin-bottom: 0.4rem;
   }
@@ -221,7 +254,7 @@ const structuredData = {
     font-size: clamp(3rem, 10vw, 4.5rem);
     font-weight: 700;
     line-height: 1;
-    color: var(--colour-gold-light);
+    color: var(--colour-on-accent-strong);
   }
 
   .discount__inner > div {
@@ -245,7 +278,7 @@ const structuredData = {
   .news__item summary::after {
     content: 'Weiterlesen';
     font-weight: 700;
-    color: var(--colour-aubergine);
+    color: var(--colour-primary);
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
@@ -266,7 +299,7 @@ const structuredData = {
   .news__body {
     margin-top: 1rem;
     padding-top: 1rem;
-    border-top: 1px solid var(--colour-crust);
+    border-top: 1px solid var(--colour-border);
   }
 
   .hint {

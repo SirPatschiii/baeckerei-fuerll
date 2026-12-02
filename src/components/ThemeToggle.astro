@@ -1,0 +1,137 @@
+---
+// Umschalter zwischen hellem und dunklem Design.
+// Ohne JavaScript bleibt er ausgeblendet; die Website folgt dann der Systemeinstellung.
+// Die gespeicherte Wahl setzt ein Inline-Skript in BaseLayout schon vor dem ersten Zeichnen.
+---
+
+<button class="theme-toggle" type="button" hidden data-theme-toggle>
+  <svg data-theme-icon="dark" viewBox="0 0 24 24" aria-hidden="true">
+    <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+  </svg>
+  <svg data-theme-icon="light" viewBox="0 0 24 24" aria-hidden="true">
+    <circle cx="12" cy="12" r="4.5" />
+    <path
+      d="M12 1.5v3M12 19.5v3M1.5 12h3M19.5 12h3M4.6 4.6l2.1 2.1M17.3 17.3l2.1 2.1M4.6 19.4l2.1-2.1M17.3 6.7l2.1-2.1"
+    />
+  </svg>
+</button>
+
+<script>
+  import { getChoiceAfterToggle, parseStoredTheme, resolveTheme, themeStorageKey, type Theme } from '../lib/theme';
+
+  const systemQuery = window.matchMedia('(prefers-color-scheme: dark)');
+
+  /**
+   * Liest die gespeicherte Wahl; ohne Zugriff auf localStorage (z. B. gesperrt) gilt "keine Wahl".
+   * @returns Gespeichertes Farbschema oder null
+   */
+  function readChoice(): Theme | null {
+    try {
+      return parseStoredTheme(localStorage.getItem(themeStorageKey));
+    } catch {
+      return null;
+    }
+  }
+
+  /**
+   * Speichert bzw. löscht die Wahl und setzt das Farbschema am html-Element.
+   * @param choice Zu speicherndes Farbschema oder null (dem System folgen)
+   */
+  function applyChoice(choice: Theme | null): void {
+    try {
+      if (choice) {
+        localStorage.setItem(themeStorageKey, choice);
+      } else {
+        localStorage.removeItem(themeStorageKey);
+      }
+    } catch {
+      // Speichern nicht möglich: Wahl gilt dann nur bis zum nächsten Seitenaufruf.
+    }
+
+    if (choice) {
+      document.documentElement.dataset.theme = choice;
+    } else {
+      delete document.documentElement.dataset.theme;
+    }
+  }
+
+  /**
+   * Passt Symbol und Beschriftung des Umschalters an das angezeigte Farbschema an.
+   * Gezeigt wird jeweils das Ziel des nächsten Klicks (Mond = zum dunklen Design wechseln).
+   * @param button Umschalter
+   */
+  function updateButton(button: HTMLButtonElement): void {
+    const current = resolveTheme(parseStoredTheme(document.documentElement.dataset.theme ?? null), systemQuery.matches);
+    const target: Theme = current === 'dark' ? 'light' : 'dark';
+    button.setAttribute('aria-label', target === 'dark' ? 'Dunkles Design einschalten' : 'Helles Design einschalten');
+    button.title = button.getAttribute('aria-label') ?? '';
+    button.querySelectorAll<SVGElement>('[data-theme-icon]').forEach((icon) => {
+      icon.toggleAttribute('hidden', icon.dataset.themeIcon !== target);
+    });
+  }
+
+  /**
+   * Aktiviert den Umschalter und reagiert auf Änderungen der Systemeinstellung.
+   */
+  function initThemeToggle(): void {
+    const button = document.querySelector<HTMLButtonElement>('[data-theme-toggle]');
+    if (!button) {
+      return;
+    }
+
+    // Inline-Skript und gespeicherte Wahl abgleichen (z. B. falls localStorage inzwischen geleert wurde).
+    const stored = readChoice();
+    if ((document.documentElement.dataset.theme ?? null) !== stored) {
+      applyChoice(stored);
+    }
+
+    button.hidden = false;
+    updateButton(button);
+
+    button.addEventListener('click', () => {
+      const current = resolveTheme(readChoice(), systemQuery.matches);
+      applyChoice(getChoiceAfterToggle(current, systemQuery.matches));
+      updateButton(button);
+    });
+
+    systemQuery.addEventListener('change', () => updateButton(button));
+  }
+
+  initThemeToggle();
+</script>
+
+<style>
+  .theme-toggle {
+    display: inline-grid;
+    place-items: center;
+    width: 2.6rem;
+    height: 2.6rem;
+    padding: 0;
+    border: 2px solid var(--colour-primary);
+    border-radius: 999px;
+    background: transparent;
+    color: var(--colour-primary);
+    cursor: pointer;
+  }
+
+  .theme-toggle:hover {
+    background: var(--colour-hover);
+  }
+
+  .theme-toggle svg {
+    width: 1.25rem;
+    height: 1.25rem;
+    fill: currentColor;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+  }
+
+  .theme-toggle svg[data-theme-icon='dark'] {
+    stroke: none;
+  }
+
+  .theme-toggle svg[data-theme-icon='light'] circle {
+    stroke: none;
+  }
+</style>

@@ -32,7 +32,7 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 ## 2026-12-01 – Gestaltung
 
-**Entscheidung:** Mobile-first. Farben aus dem bestehenden Logo: Aubergine (`#5a1e4b`) und Weizengold (`#c99a3f`) auf warmem Creme (`#fbf6ee`) statt des alten schwarzen Hintergrunds. Schriften: Fraunces (Überschriften), Source Sans 3 (Text). Plain CSS mit Custom Properties, kein Tailwind.
+**Entscheidung:** Mobile-first. Farben aus dem bestehenden Logo: Aubergine (`#5a1e4b`) und Weizengold (`#c99a3f`) auf warmem Creme (`#fbf6ee`) statt des alten schwarzen Hintergrunds. *Überholt durch „Theming nach Logo“ (02.12.2026).* Schriften: Fraunces (Überschriften), Source Sans 3 (Text). Plain CSS mit Custom Properties, kein Tailwind.
 
 ## 2026-12-01 – Modell für den Brotkalender
 
@@ -115,3 +115,38 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 **Annahmen, offen:** Ob bei Heiligabend/Silvester am Sonntag doch geöffnet ist, und ob der Brotkalender an diesen Tagen dem Wochentag oder dem Samstag folgt („Heute im Regal“ zeigt derzeit das Angebot des tatsächlichen Wochentags).
 
 **Später:** Einmalige Ausnahmen (Betriebsurlaub, Brückentage) als Datumsbereiche ergänzen.
+
+## 2026-12-02 – Theming nach Logo, Favicon
+
+**Entscheidung:** Farben direkt aus dem Logo (Datei von 2005, nur als JPG vorhanden) gemessen: Aubergine `#6a0040`, Bernstein `#fcb40f`, Weizenbraun `#b45a06`. Weißer Grund statt Creme (passte laut Entwickler nicht zum Logo), gedämpfte Abschnitte in leichtem Aubergine-Ton (`#f8f3f6`). Kopfzeile zeigt das breite Logo mit Bernstein-Linie, Rabatt-Band in Bernstein mit Aubergine-Schrift, Fußzeile Aubergine mit Bernstein-Links, Startseiten-Hero mit quadratischem Logo (nur Desktop).
+
+**Farb-Tokens:** Komponenten verwenden ausschließlich semantische Variablen (`--colour-bg`, `--colour-primary`, `--colour-on-accent`, `--colour-logo-plate` …) aus `src/styles/global.css`, keine festen Farbwerte. So muss der geplante Darkmode nur die Tokens überschreiben.
+
+**Logo:** Originale in `src/assets/logo/source/`; daraus freigestellte PNGs (Weiß → transparent mit weichem Übergang, zugeschnitten), ausgeliefert über Astro `<Image>` als WebP. Auf dunklem Grund ist das Logo nicht lesbar, daher Token `--colour-logo-plate` für eine helle Unterlage. Ein Vektor-Logo (SVG) wäre weiterhin wünschenswert.
+
+**Favicon:** `public/favicon.svg` von Hand aus dem Logo abgeleitet (schräges Bernstein-Band, kursives „F“, Schwung), dazu `favicon.ico` (32 px), `apple-touch-icon.png` (180 px) und `icon-192/512.png` auf weißem Grund. `theme-color` `#6a0040`.
+
+## 2026-12-02 – Darkmode nach Systemeinstellung
+
+**Entscheidung:** Der Darkmode folgt standardmäßig der Systemeinstellung (ohne JavaScript). Er betrifft nur die semantischen Farb-Tokens; `color-scheme: light dark` passt Scrollleisten und Formularelemente an. Zwei `theme-color`-Angaben je Farbschema.
+
+**Farben:** Dunkler Grund mit Aubergine-Stich (`#1b1218`), Aubergine für Links/Schaltflächen auf `#ec9ac4` aufgehellt, Bernstein bleibt (Rabatt-Band ist in beiden Modi bernsteinfarben, daher eigene Tokens `--colour-on-accent-strong` und `--colour-on-accent-soft`). Alle geprüften Text/Hintergrund-Paare erfüllen WCAG AA (mind. 6,9:1).
+
+**Logo:** Liegt im Darkmode auf einer weißen Unterlage (`--colour-logo-plate`), da es freigestellt auf dunklem Grund nicht lesbar ist. Das Favicon-SVG hellt den Schwung bei dunklem Browser-Design auf.
+
+*Ergänzt durch „Hell/Dunkel-Umschalter“ (02.12.2026).*
+
+## 2026-12-02 – Hell/Dunkel-Umschalter
+
+**Entscheidung:** Ein Button in der Kopfzeile wechselt zwischen hell und dunkel. Kein dritter Zustand „System“: Entspricht die neue Wahl der Systemeinstellung, wird die gespeicherte Wahl gelöscht und die Website folgt wieder dem System (`getChoiceAfterToggle` in `src/lib/theme.ts`, getestet).
+
+**Technik:**
+- Farb-Tokens als `light-dark(hell, dunkel)` in `global.css`; das Farbschema steuert `color-scheme` am `html`-Element (`light dark` bzw. per `data-theme="light|dark"` erzwungen). Jede Farbe steht damit nur einmal. `light-dark()` wird seit 2024 von allen aktuellen Browsern unterstützt.
+- Die Wahl liegt in `localStorage` (Schlüssel `theme`). Ein kleines Inline-Skript im `<head>` (BaseLayout, `is:inline`) setzt sie vor dem ersten Zeichnen, damit beim Laden nichts aufblitzt.
+- Ohne JavaScript bleibt der Button ausgeblendet; die Website folgt dann der Systemeinstellung.
+- `theme-color` und Favicon folgen weiterhin der Systemeinstellung, nicht der manuellen Wahl (bewusst einfach gehalten).
+
+**Datenschutz:** `localStorage` für eine vom Besucher ausgelöste Funktion ist unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), daher kein Banner nötig; Abschnitt in der Datenschutzerklärung ergänzt.
+
+**Achtung Hosting:** Wird später eine Content-Security-Policy gesetzt (z. B. über `_headers` bei Cloudflare Pages), muss das Inline-Skript per Hash erlaubt werden.
+

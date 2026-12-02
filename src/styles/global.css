@@ -1,28 +1,68 @@
-/* Globale Gestaltung: Farben aus dem Logo (Aubergine und Weizengold) auf warmem, hellem Grund. */
+/* Globale Gestaltung: Farben aus dem Logo (Aubergine, Bernstein-Gelb, Weizenbraun) auf weißem Grund.
+   Hell/Dunkel folgt der Systemeinstellung, sofern der Besucher nicht über den Umschalter etwas anderes gewählt hat. */
 
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/source-sans-3';
 
 :root {
-  --colour-aubergine: #5a1e4b;
-  --colour-aubergine-dark: #3f1334;
-  --colour-gold: #c99a3f;
-  --colour-gold-light: #f3e2bd;
-  --colour-cream: #fbf6ee;
-  --colour-crust: #efe4d2;
-  --colour-text: #2e2228;
-  --colour-text-muted: #6b5a62;
-  --colour-surface: #ffffff;
-  --colour-open: #2f7a4a;
-  --colour-closed: #a33b3b;
+  /* Farbschema: folgt dem System; der Umschalter setzt data-theme und überstimmt damit die Systemeinstellung. */
+  color-scheme: light dark;
+
+  /* Markenfarben, gemessen am Logo. */
+  --brand-aubergine: #6a0040;
+  --brand-aubergine-deep: #4a002c;
+  --brand-amber: #fcb40f;
+  --brand-wheat: #b45a06;
+
+  /* Semantische Farben als light-dark(hell, dunkel). Komponenten verwenden nur diese Tokens.
+     Darkmode: dunkler Grund mit Aubergine-Stich, Aubergine für Text und Schaltflächen aufgehellt, Bernstein bleibt;
+     das Logo bekommt eine helle Unterlage, weil es auf Dunkel nicht lesbar ist. */
+  --colour-bg: light-dark(#ffffff, #1b1218);
+  --colour-bg-muted: light-dark(#f8f3f6, #231820);
+  --colour-surface: light-dark(#ffffff, #2a1d26);
+  --colour-border: light-dark(#eadde5, #3e2b37);
+  --colour-hover: light-dark(#f3e8ee, #3a2531);
+  --colour-text: light-dark(#2b1a24, #efe4ea);
+  --colour-text-muted: light-dark(#66525e, #bba6b2);
+  --colour-heading: light-dark(var(--brand-aubergine-deep), #f8e2ee);
+  --colour-primary: light-dark(var(--brand-aubergine), #ec9ac4);
+  --colour-primary-strong: light-dark(var(--brand-aubergine-deep), #f6c3dd);
+  --colour-on-primary: light-dark(#ffffff, #2b0019);
+  --colour-accent: var(--brand-amber);
+  --colour-accent-soft: light-dark(#fff0c7, #3f2e10);
+  --colour-on-accent: var(--brand-aubergine-deep);
+  --colour-on-accent-strong: var(--brand-aubergine);
+  --colour-on-accent-soft: light-dark(var(--brand-aubergine-deep), #fcd58a);
+  --colour-eyebrow: light-dark(#9a4a00, #f0a650);
+  --colour-header-bg: light-dark(rgb(255 255 255 / 0.96), rgb(27 18 24 / 0.94));
+  --colour-footer-bg: light-dark(var(--brand-aubergine), #2e001b);
+  --colour-footer-text: light-dark(#f6e9f0, #efe1e9);
+  --colour-footer-heading: #ffffff;
+  --colour-footer-link: var(--brand-amber);
+  --colour-info: light-dark(#2f5ea8, #8fb3ec);
+  --colour-info-soft: light-dark(#e8eef8, #1d2840);
+  --colour-open: light-dark(#2f7a4a, #72d495);
+  --colour-closed: light-dark(#a33b3b, #f19090);
+  --colour-logo-plate: light-dark(transparent, #ffffff);
+  --colour-focus: light-dark(var(--brand-aubergine), var(--brand-amber));
 
   --font-heading: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
 
   --radius: 0.9rem;
-  --shadow: 0 1px 2px rgb(46 34 40 / 0.06), 0 6px 20px rgb(46 34 40 / 0.07);
+  --shadow:
+    0 1px 2px light-dark(rgb(74 0 44 / 0.06), rgb(0 0 0 / 0.3)),
+    0 6px 20px light-dark(rgb(74 0 44 / 0.08), rgb(0 0 0 / 0.35));
   --content-width: 72rem;
   --space-section: clamp(3rem, 8vw, 5.5rem);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
@@ -43,7 +83,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--colour-text);
-  background: var(--colour-cream);
+  background: var(--colour-bg);
 }
 
 h1,
@@ -51,7 +91,7 @@ h2,
 h3 {
   font-family: var(--font-heading);
   line-height: 1.15;
-  color: var(--colour-aubergine-dark);
+  color: var(--colour-heading);
   margin: 0 0 0.6em;
   font-weight: 600;
   /* Lange deutsche Wörter (z. B. "Datenschutzerklärung") auf schmalen Bildschirmen trennen. */
@@ -76,16 +116,16 @@ p {
 }
 
 a {
-  color: var(--colour-aubergine);
+  color: var(--colour-primary);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--colour-aubergine-dark);
+  color: var(--colour-primary-strong);
 }
 
 :focus-visible {
-  outline: 3px solid var(--colour-gold);
+  outline: 3px solid var(--colour-focus);
   outline-offset: 2px;
 }
 
@@ -104,8 +144,8 @@ img {
   padding-block: var(--space-section);
 }
 
-.section--crust {
-  background: var(--colour-crust);
+.section--muted {
+  background: var(--colour-bg-muted);
 }
 
 .eyebrow {
@@ -113,7 +153,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--colour-gold);
+  color: var(--colour-eyebrow);
   margin-bottom: 0.5rem;
 }
 
@@ -131,26 +171,26 @@ img {
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
-  background: var(--colour-aubergine);
-  color: #fff;
-  border: 2px solid var(--colour-aubergine);
+  background: var(--colour-primary);
+  color: var(--colour-on-primary);
+  border: 2px solid var(--colour-primary);
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .button:hover {
-  background: var(--colour-aubergine-dark);
-  border-color: var(--colour-aubergine-dark);
-  color: #fff;
+  background: var(--colour-primary-strong);
+  border-color: var(--colour-primary-strong);
+  color: var(--colour-on-primary);
 }
 
 .button--ghost {
   background: transparent;
-  color: var(--colour-aubergine);
+  color: var(--colour-primary);
 }
 
 .button--ghost:hover {
-  background: var(--colour-aubergine);
-  color: #fff;
+  background: var(--colour-primary);
+  color: var(--colour-on-primary);
 }
 
 .card {
@@ -207,7 +247,7 @@ img {
 }
 
 .prose li::marker {
-  color: var(--colour-gold);
+  color: var(--colour-accent);
 }
 
 .visually-hidden {

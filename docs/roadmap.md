@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 01.12.2026 (abends)
+Stand: 02.12.2026
 
 ## Phasen
 
@@ -11,12 +11,15 @@ Stand: 01.12.2026 (abends)
    - [x] Impressum übernommen, Datenschutzerklärung neu geschrieben
    - [ ] Impressum/Datenschutz vom Inhaber bzw. fachkundig prüfen lassen
    - [ ] Widersprüche bei Backtagen zwischen alter „Aktuell“-Seite und Brotkalender klären (siehe decisions.md)
-   - [ ] Logo als Originaldatei (am besten SVG) und Fotos beim Inhaber besorgen
+   - [x] Logo erhalten (nur JPG von 2005)
+   - [ ] Logo als Vektordatei (SVG) – falls irgendwo vorhanden – und Fotos beim Inhaber besorgen
    - [ ] Neue Fotos: Backstube, Laden, Team, Brote, Torten
    - [ ] Geschätzte Daten der Neuigkeiten prüfen (siehe `src/content/news/`)
 2. **Struktur und Design** – Grundlage steht
    - [x] Farben, Schriften, mobile-first Grundlayout
-   - [ ] Echtes Logo einbinden, Favicon daraus ableiten
+   - [x] Echtes Logo einbinden, Favicon daraus ableiten, Farben nach Logo (weißer Grund)
+   - [x] Darkmode nach Systemeinstellung (`prefers-color-scheme`)
+   - [x] Hell/Dunkel-Umschalter in der Kopfzeile (Wahl im localStorage)
 3. **Umsetzung** – begonnen
    - [x] Astro-Projekt, Content Collections, Startseite, Brotkalender
    - [x] Live-Öffnungsstatus und „Heute frisch im Regal“
@@ -41,6 +44,7 @@ Stand: 01.12.2026 (abends)
    - [ ] Hosting wählen (Netlify / Cloudflare Pages / deutscher Webhoster)
    - [ ] Deployment aus GitHub einrichten
    - [ ] 301-Weiterleitungen der alten URLs in der Hosting-Konfiguration
+   - [ ] Falls Content-Security-Policy: Hash für das Inline-Theme-Skript erlauben
    - [ ] DNS umstellen, HTTPS prüfen
    - [ ] Google-Unternehmensprofil prüfen, Telekom-Baukasten kündigen
 
@@ -51,4 +55,5 @@ Stand: 01.12.2026 (abends)
 | `feature/astro-setup` | Astro-Grundgerüst, Startseite, Brotkalender, docs | [PR #1](https://github.com/SirPatschiii/baeckerei-fuerll/pull/1) gemergt |
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
 | `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
-| `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | PR folgt |
+| `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | [PR #4](https://github.com/SirPatschiii/baeckerei-fuerll/pull/4) gemergt |
+| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode, Umschalter | PR folgt |

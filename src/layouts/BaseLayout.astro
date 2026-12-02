@@ -4,6 +4,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../config/site';
+import { themeStorageKey } from '../lib/theme';
 
 interface Props {
   title?: string;
@@ -19,12 +20,26 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 <html lang="de">
   <head>
     <meta charset="utf-8" />
+    <!-- Gespeicherte Hell/Dunkel-Wahl vor dem ersten Zeichnen setzen, damit nichts aufblitzt. -->
+    <script is:inline define:vars={{ themeStorageKey }}>
+      try {
+        const theme = localStorage.getItem(themeStorageKey);
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // Kein Zugriff auf localStorage: Website folgt der Systemeinstellung.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
     <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    <meta name="theme-color" content="#5a1e4b" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#6a0040" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#1b1218" media="(prefers-color-scheme: dark)" />
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="de_DE" />
     <meta property="og:site_name" content={site.name} />
@@ -50,8 +65,8 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
     top: -3rem;
     z-index: 100;
     padding: 0.6rem 1rem;
-    background: var(--colour-aubergine);
-    color: #fff;
+    background: var(--colour-primary);
+    color: var(--colour-on-primary);
     border-radius: 0.5rem;
   }
 
