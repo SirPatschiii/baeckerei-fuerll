@@ -4,6 +4,7 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../config/site';
+import { themeStorageKey } from '../lib/theme';
 
 interface Props {
   title?: string;
@@ -19,6 +20,17 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
 <html lang="de">
   <head>
     <meta charset="utf-8" />
+    <!-- Gespeicherte Hell/Dunkel-Wahl vor dem ersten Zeichnen setzen, damit nichts aufblitzt. -->
+    <script is:inline define:vars={{ themeStorageKey }}>
+      try {
+        const theme = localStorage.getItem(themeStorageKey);
+        if (theme === 'light' || theme === 'dark') {
+          document.documentElement.dataset.theme = theme;
+        }
+      } catch {
+        // Kein Zugriff auf localStorage: Website folgt der Systemeinstellung.
+      }
+    </script>
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />

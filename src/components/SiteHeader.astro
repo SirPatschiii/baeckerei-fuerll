@@ -1,8 +1,9 @@
 ---
-// Kopfzeile mit Logo und Hauptnavigation.
+// Kopfzeile mit Logo, Hell/Dunkel-Umschalter und Hauptnavigation.
 // Auf schmalen Bildschirmen klappt die Navigation über eine Menü-Schaltfläche auf.
 // Ohne JavaScript bleibt die Navigation immer sichtbar (die Schaltfläche wird dann nicht angezeigt).
 import { Image } from 'astro:assets';
+import ThemeToggle from './ThemeToggle.astro';
 import { navigation, site } from '../config/site';
 import logoWide from '../assets/logo/logo-wide.png';
 
@@ -14,6 +15,9 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     <a class="logo" href="/" aria-label={`${site.name} – zur Startseite`}>
       <Image src={logoWide} alt="" height={64} densities={[1, 2, 3]} loading="eager" fetchpriority="high" />
     </a>
+    <div class="site-header__tools">
+      <ThemeToggle />
+    </div>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="hauptnavigation" hidden data-menu-button>
       <span class="menu-button__icon" aria-hidden="true"></span>
       Menü
@@ -77,8 +81,14 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: 0.25rem 1.5rem;
+    gap: 0.25rem 0.75rem;
     padding-block: 0.6rem;
+  }
+
+  /* Umschalter: auf dem Handy links neben der Menü-Schaltfläche, auf breiten Bildschirmen hinter der Navigation. */
+  .site-header__tools {
+    display: flex;
+    margin-left: auto;
   }
 
   /* Logo; im Darkmode liegt es auf einer hellen Fläche, da Aubergine auf Dunkel nicht lesbar ist. */
@@ -206,6 +216,15 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
   @media (min-width: 60rem) {
     .menu-button {
       display: none !important;
+    }
+
+    nav {
+      margin-left: auto;
+    }
+
+    .site-header__tools {
+      order: 1;
+      margin-left: 0;
     }
   }
 </style>

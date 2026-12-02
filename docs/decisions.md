@@ -128,11 +128,25 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 ## 2026-12-02 – Darkmode nach Systemeinstellung
 
-**Entscheidung:** Der Darkmode folgt ausschließlich der Systemeinstellung (`@media (prefers-color-scheme: dark)` in `global.css`), ohne Umschalter und ohne JavaScript. Er überschreibt nur die semantischen Farb-Tokens; `color-scheme: light dark` passt Scrollleisten und Formularelemente an. Zwei `theme-color`-Angaben je Farbschema.
+**Entscheidung:** Der Darkmode folgt standardmäßig der Systemeinstellung (ohne JavaScript). Er betrifft nur die semantischen Farb-Tokens; `color-scheme: light dark` passt Scrollleisten und Formularelemente an. Zwei `theme-color`-Angaben je Farbschema.
 
 **Farben:** Dunkler Grund mit Aubergine-Stich (`#1b1218`), Aubergine für Links/Schaltflächen auf `#ec9ac4` aufgehellt, Bernstein bleibt (Rabatt-Band ist in beiden Modi bernsteinfarben, daher eigene Tokens `--colour-on-accent-strong` und `--colour-on-accent-soft`). Alle geprüften Text/Hintergrund-Paare erfüllen WCAG AA (mind. 6,9:1).
 
 **Logo:** Liegt im Darkmode auf einer weißen Unterlage (`--colour-logo-plate`), da es freigestellt auf dunklem Grund nicht lesbar ist. Das Favicon-SVG hellt den Schwung bei dunklem Browser-Design auf.
 
-**Später möglich:** Manueller Umschalter (hell/dunkel/System) – bräuchte JavaScript und gespeicherte Auswahl.
+*Ergänzt durch „Hell/Dunkel-Umschalter“ (02.12.2026).*
+
+## 2026-12-02 – Hell/Dunkel-Umschalter
+
+**Entscheidung:** Ein Button in der Kopfzeile wechselt zwischen hell und dunkel. Kein dritter Zustand „System“: Entspricht die neue Wahl der Systemeinstellung, wird die gespeicherte Wahl gelöscht und die Website folgt wieder dem System (`getChoiceAfterToggle` in `src/lib/theme.ts`, getestet).
+
+**Technik:**
+- Farb-Tokens als `light-dark(hell, dunkel)` in `global.css`; das Farbschema steuert `color-scheme` am `html`-Element (`light dark` bzw. per `data-theme="light|dark"` erzwungen). Jede Farbe steht damit nur einmal. `light-dark()` wird seit 2024 von allen aktuellen Browsern unterstützt.
+- Die Wahl liegt in `localStorage` (Schlüssel `theme`). Ein kleines Inline-Skript im `<head>` (BaseLayout, `is:inline`) setzt sie vor dem ersten Zeichnen, damit beim Laden nichts aufblitzt.
+- Ohne JavaScript bleibt der Button ausgeblendet; die Website folgt dann der Systemeinstellung.
+- `theme-color` und Favicon folgen weiterhin der Systemeinstellung, nicht der manuellen Wahl (bewusst einfach gehalten).
+
+**Datenschutz:** `localStorage` für eine vom Besucher ausgelöste Funktion ist unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG), daher kein Banner nötig; Abschnitt in der Datenschutzerklärung ergänzt.
+
+**Achtung Hosting:** Wird später eine Content-Security-Policy gesetzt (z. B. über `_headers` bei Cloudflare Pages), muss das Inline-Skript per Hash erlaubt werden.
 

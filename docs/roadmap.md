@@ -19,6 +19,7 @@ Stand: 02.12.2026
    - [x] Farben, Schriften, mobile-first Grundlayout
    - [x] Echtes Logo einbinden, Favicon daraus ableiten, Farben nach Logo (weißer Grund)
    - [x] Darkmode nach Systemeinstellung (`prefers-color-scheme`)
+   - [x] Hell/Dunkel-Umschalter in der Kopfzeile (Wahl im localStorage)
 3. **Umsetzung** – begonnen
    - [x] Astro-Projekt, Content Collections, Startseite, Brotkalender
    - [x] Live-Öffnungsstatus und „Heute frisch im Regal“
@@ -43,6 +44,7 @@ Stand: 02.12.2026
    - [ ] Hosting wählen (Netlify / Cloudflare Pages / deutscher Webhoster)
    - [ ] Deployment aus GitHub einrichten
    - [ ] 301-Weiterleitungen der alten URLs in der Hosting-Konfiguration
+   - [ ] Falls Content-Security-Policy: Hash für das Inline-Theme-Skript erlauben
    - [ ] DNS umstellen, HTTPS prüfen
    - [ ] Google-Unternehmensprofil prüfen, Telekom-Baukasten kündigen
 
@@ -54,4 +56,4 @@ Stand: 02.12.2026
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
 | `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
 | `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | [PR #4](https://github.com/SirPatschiii/baeckerei-fuerll/pull/4) gemergt |
-| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode | PR folgt |
+| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode, Umschalter | PR folgt |

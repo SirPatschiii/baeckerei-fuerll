@@ -1,10 +1,11 @@
 /* Globale Gestaltung: Farben aus dem Logo (Aubergine, Bernstein-Gelb, Weizenbraun) auf weißem Grund.
-   Der Darkmode folgt der Systemeinstellung (prefers-color-scheme) und überschreibt nur die semantischen Farben. */
+   Hell/Dunkel folgt der Systemeinstellung, sofern der Besucher nicht über den Umschalter etwas anderes gewählt hat. */
 
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/source-sans-3';
 
 :root {
+  /* Farbschema: folgt dem System; der Umschalter setzt data-theme und überstimmt damit die Systemeinstellung. */
   color-scheme: light dark;
 
   /* Markenfarben, gemessen am Logo. */
@@ -13,75 +14,55 @@
   --brand-amber: #fcb40f;
   --brand-wheat: #b45a06;
 
-  /* Semantische Farben: Komponenten verwenden nur diese, damit ein Darkmode nur hier ansetzen muss. */
-  --colour-bg: #ffffff;
-  --colour-bg-muted: #f8f3f6;
-  --colour-surface: #ffffff;
-  --colour-border: #eadde5;
-  --colour-hover: #f3e8ee;
-  --colour-text: #2b1a24;
-  --colour-text-muted: #66525e;
-  --colour-heading: var(--brand-aubergine-deep);
-  --colour-primary: var(--brand-aubergine);
-  --colour-primary-strong: var(--brand-aubergine-deep);
-  --colour-on-primary: #ffffff;
+  /* Semantische Farben als light-dark(hell, dunkel). Komponenten verwenden nur diese Tokens.
+     Darkmode: dunkler Grund mit Aubergine-Stich, Aubergine für Text und Schaltflächen aufgehellt, Bernstein bleibt;
+     das Logo bekommt eine helle Unterlage, weil es auf Dunkel nicht lesbar ist. */
+  --colour-bg: light-dark(#ffffff, #1b1218);
+  --colour-bg-muted: light-dark(#f8f3f6, #231820);
+  --colour-surface: light-dark(#ffffff, #2a1d26);
+  --colour-border: light-dark(#eadde5, #3e2b37);
+  --colour-hover: light-dark(#f3e8ee, #3a2531);
+  --colour-text: light-dark(#2b1a24, #efe4ea);
+  --colour-text-muted: light-dark(#66525e, #bba6b2);
+  --colour-heading: light-dark(var(--brand-aubergine-deep), #f8e2ee);
+  --colour-primary: light-dark(var(--brand-aubergine), #ec9ac4);
+  --colour-primary-strong: light-dark(var(--brand-aubergine-deep), #f6c3dd);
+  --colour-on-primary: light-dark(#ffffff, #2b0019);
   --colour-accent: var(--brand-amber);
-  --colour-accent-soft: #fff0c7;
+  --colour-accent-soft: light-dark(#fff0c7, #3f2e10);
   --colour-on-accent: var(--brand-aubergine-deep);
   --colour-on-accent-strong: var(--brand-aubergine);
-  --colour-on-accent-soft: var(--brand-aubergine-deep);
-  --colour-eyebrow: #9a4a00;
-  --colour-header-bg: rgb(255 255 255 / 0.96);
-  --colour-footer-bg: var(--brand-aubergine);
-  --colour-footer-text: #f6e9f0;
+  --colour-on-accent-soft: light-dark(var(--brand-aubergine-deep), #fcd58a);
+  --colour-eyebrow: light-dark(#9a4a00, #f0a650);
+  --colour-header-bg: light-dark(rgb(255 255 255 / 0.96), rgb(27 18 24 / 0.94));
+  --colour-footer-bg: light-dark(var(--brand-aubergine), #2e001b);
+  --colour-footer-text: light-dark(#f6e9f0, #efe1e9);
   --colour-footer-heading: #ffffff;
   --colour-footer-link: var(--brand-amber);
-  --colour-info: #2f5ea8;
-  --colour-info-soft: #e8eef8;
-  --colour-open: #2f7a4a;
-  --colour-closed: #a33b3b;
-  --colour-logo-plate: transparent;
-  --colour-focus: var(--brand-aubergine);
+  --colour-info: light-dark(#2f5ea8, #8fb3ec);
+  --colour-info-soft: light-dark(#e8eef8, #1d2840);
+  --colour-open: light-dark(#2f7a4a, #72d495);
+  --colour-closed: light-dark(#a33b3b, #f19090);
+  --colour-logo-plate: light-dark(transparent, #ffffff);
+  --colour-focus: light-dark(var(--brand-aubergine), var(--brand-amber));
 
   --font-heading: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
 
   --radius: 0.9rem;
-  --shadow: 0 1px 2px rgb(74 0 44 / 0.06), 0 6px 20px rgb(74 0 44 / 0.08);
+  --shadow:
+    0 1px 2px light-dark(rgb(74 0 44 / 0.06), rgb(0 0 0 / 0.3)),
+    0 6px 20px light-dark(rgb(74 0 44 / 0.08), rgb(0 0 0 / 0.35));
   --content-width: 72rem;
   --space-section: clamp(3rem, 8vw, 5.5rem);
 }
 
-/* Darkmode: dunkler Grund mit Aubergine-Stich; Aubergine wird für Text und Schaltflächen aufgehellt,
-   Bernstein bleibt. Das Logo bekommt eine helle Unterlage, weil es auf Dunkel nicht lesbar ist. */
-@media (prefers-color-scheme: dark) {
-  :root {
-    --colour-bg: #1b1218;
-    --colour-bg-muted: #231820;
-    --colour-surface: #2a1d26;
-    --colour-border: #3e2b37;
-    --colour-hover: #3a2531;
-    --colour-text: #efe4ea;
-    --colour-text-muted: #bba6b2;
-    --colour-heading: #f8e2ee;
-    --colour-primary: #ec9ac4;
-    --colour-primary-strong: #f6c3dd;
-    --colour-on-primary: #2b0019;
-    --colour-accent-soft: #3f2e10;
-    --colour-on-accent-soft: #fcd58a;
-    --colour-eyebrow: #f0a650;
-    --colour-header-bg: rgb(27 18 24 / 0.94);
-    --colour-footer-bg: #2e001b;
-    --colour-footer-text: #efe1e9;
-    --colour-info: #8fb3ec;
-    --colour-info-soft: #1d2840;
-    --colour-open: #72d495;
-    --colour-closed: #f19090;
-    --colour-logo-plate: #ffffff;
-    --colour-focus: var(--brand-amber);
+:root[data-theme='light'] {
+  color-scheme: light;
+}
 
-    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.35);
-  }
+:root[data-theme='dark'] {
+  color-scheme: dark;
 }
 
 *,
