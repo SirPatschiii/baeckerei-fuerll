@@ -2,5 +2,6 @@
   <!-- Favicon abgeleitet aus dem Logo: schräges Bernstein-Band, kursives "F" in Aubergine und Schwung darunter. -->
   <path d="M15 3h25l13 55H28z" fill="#fcb40f"/>
   <path d="M18 9h34l-2.4 9H29.6l-1.6 6.5h17.6l-2.3 8.6H25.7L21.5 50H10.3z" fill="#6a0040"/>
-  <path d="M4 60c14-6 38-8 56-3-18-3-40-1-56 3z" fill="#6a0040"/>
+  <style>@media (prefers-color-scheme: dark) { .swoosh { fill: #fcb40f; } }</style>
+  <path class="swoosh" d="M4 60c14-6 38-8 56-3-18-3-40-1-56 3z" fill="#6a0040"/>
 </svg>

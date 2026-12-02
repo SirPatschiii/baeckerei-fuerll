@@ -1,9 +1,12 @@
-/* Globale Gestaltung: Farben aus dem Logo (Aubergine, Bernstein-Gelb, Weizenbraun) auf weißem Grund. */
+/* Globale Gestaltung: Farben aus dem Logo (Aubergine, Bernstein-Gelb, Weizenbraun) auf weißem Grund.
+   Der Darkmode folgt der Systemeinstellung (prefers-color-scheme) und überschreibt nur die semantischen Farben. */
 
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/source-sans-3';
 
 :root {
+  color-scheme: light dark;
+
   /* Markenfarben, gemessen am Logo. */
   --brand-aubergine: #6a0040;
   --brand-aubergine-deep: #4a002c;
@@ -25,10 +28,13 @@
   --colour-accent: var(--brand-amber);
   --colour-accent-soft: #fff0c7;
   --colour-on-accent: var(--brand-aubergine-deep);
+  --colour-on-accent-strong: var(--brand-aubergine);
+  --colour-on-accent-soft: var(--brand-aubergine-deep);
   --colour-eyebrow: #9a4a00;
   --colour-header-bg: rgb(255 255 255 / 0.96);
   --colour-footer-bg: var(--brand-aubergine);
   --colour-footer-text: #f6e9f0;
+  --colour-footer-heading: #ffffff;
   --colour-footer-link: var(--brand-amber);
   --colour-info: #2f5ea8;
   --colour-info-soft: #e8eef8;
@@ -44,6 +50,38 @@
   --shadow: 0 1px 2px rgb(74 0 44 / 0.06), 0 6px 20px rgb(74 0 44 / 0.08);
   --content-width: 72rem;
   --space-section: clamp(3rem, 8vw, 5.5rem);
+}
+
+/* Darkmode: dunkler Grund mit Aubergine-Stich; Aubergine wird für Text und Schaltflächen aufgehellt,
+   Bernstein bleibt. Das Logo bekommt eine helle Unterlage, weil es auf Dunkel nicht lesbar ist. */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --colour-bg: #1b1218;
+    --colour-bg-muted: #231820;
+    --colour-surface: #2a1d26;
+    --colour-border: #3e2b37;
+    --colour-hover: #3a2531;
+    --colour-text: #efe4ea;
+    --colour-text-muted: #bba6b2;
+    --colour-heading: #f8e2ee;
+    --colour-primary: #ec9ac4;
+    --colour-primary-strong: #f6c3dd;
+    --colour-on-primary: #2b0019;
+    --colour-accent-soft: #3f2e10;
+    --colour-on-accent-soft: #fcd58a;
+    --colour-eyebrow: #f0a650;
+    --colour-header-bg: rgb(27 18 24 / 0.94);
+    --colour-footer-bg: #2e001b;
+    --colour-footer-text: #efe1e9;
+    --colour-info: #8fb3ec;
+    --colour-info-soft: #1d2840;
+    --colour-open: #72d495;
+    --colour-closed: #f19090;
+    --colour-logo-plate: #ffffff;
+    --colour-focus: var(--brand-amber);
+
+    --shadow: 0 1px 2px rgb(0 0 0 / 0.3), 0 6px 20px rgb(0 0 0 / 0.35);
+  }
 }
 
 *,

@@ -18,7 +18,7 @@ Stand: 02.12.2026
 2. **Struktur und Design** – Grundlage steht
    - [x] Farben, Schriften, mobile-first Grundlayout
    - [x] Echtes Logo einbinden, Favicon daraus ableiten, Farben nach Logo (weißer Grund)
-   - [ ] Darkmode nach Systemeinstellung (`prefers-color-scheme`)
+   - [x] Darkmode nach Systemeinstellung (`prefers-color-scheme`)
 3. **Umsetzung** – begonnen
    - [x] Astro-Projekt, Content Collections, Startseite, Brotkalender
    - [x] Live-Öffnungsstatus und „Heute frisch im Regal“
@@ -54,4 +54,4 @@ Stand: 02.12.2026
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
 | `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
 | `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | [PR #4](https://github.com/SirPatschiii/baeckerei-fuerll/pull/4) gemergt |
-| `feature/theming` | Logo, Favicon, Farben nach Logo | in Arbeit |
+| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode | PR folgt |

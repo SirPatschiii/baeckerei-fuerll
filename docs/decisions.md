@@ -126,3 +126,13 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 **Favicon:** `public/favicon.svg` von Hand aus dem Logo abgeleitet (schräges Bernstein-Band, kursives „F“, Schwung), dazu `favicon.ico` (32 px), `apple-touch-icon.png` (180 px) und `icon-192/512.png` auf weißem Grund. `theme-color` `#6a0040`.
 
+## 2026-12-02 – Darkmode nach Systemeinstellung
+
+**Entscheidung:** Der Darkmode folgt ausschließlich der Systemeinstellung (`@media (prefers-color-scheme: dark)` in `global.css`), ohne Umschalter und ohne JavaScript. Er überschreibt nur die semantischen Farb-Tokens; `color-scheme: light dark` passt Scrollleisten und Formularelemente an. Zwei `theme-color`-Angaben je Farbschema.
+
+**Farben:** Dunkler Grund mit Aubergine-Stich (`#1b1218`), Aubergine für Links/Schaltflächen auf `#ec9ac4` aufgehellt, Bernstein bleibt (Rabatt-Band ist in beiden Modi bernsteinfarben, daher eigene Tokens `--colour-on-accent-strong` und `--colour-on-accent-soft`). Alle geprüften Text/Hintergrund-Paare erfüllen WCAG AA (mind. 6,9:1).
+
+**Logo:** Liegt im Darkmode auf einer weißen Unterlage (`--colour-logo-plate`), da es freigestellt auf dunklem Grund nicht lesbar ist. Das Favicon-SVG hellt den Schwung bei dunklem Browser-Design auf.
+
+**Später möglich:** Manueller Umschalter (hell/dunkel/System) – bräuchte JavaScript und gespeicherte Auswahl.
+
