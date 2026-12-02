@@ -1,0 +1,28 @@
+---
+// Fehlerseite für nicht gefundene Adressen (wird vom Hosting als 404.html ausgeliefert).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { navigation } from '../config/site';
+---
+
+<BaseLayout title="Seite nicht gefunden" description="Diese Seite gibt es leider nicht (mehr).">
+  <section class="section">
+    <div class="container prose">
+      <p class="eyebrow">Fehler 404</p>
+      <h1>Diese Seite ist leider schon ausverkauft</h1>
+      <p class="lead">
+        Die Adresse gibt es nicht (mehr). Vielleicht hat sich ein Tippfehler eingeschlichen, oder die Seite ist beim
+        Umzug unserer Website umgezogen.
+      </p>
+      <p>Hier geht es weiter:</p>
+      <ul>
+        {
+          navigation.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</BaseLayout>

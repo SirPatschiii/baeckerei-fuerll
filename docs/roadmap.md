@@ -1,6 +1,6 @@
 # Roadmap
 
-Stand: 02.12.2026
+Stand: 02.12.2026 (abends)
 
 ## Phasen
 
@@ -29,7 +29,8 @@ Stand: 02.12.2026
    - [x] Seite Allergien & Unverträglichkeiten
    - [x] Seite Über uns (Handwerk, Regionalität, Nachhaltigkeit)
    - [ ] Eigene Seite bzw. Archiv für Neuigkeiten
-   - [x] Impressum und Datenschutz (Hosting-Abschnitt im Datenschutz fehlt noch)
+   - [x] Impressum und Datenschutz (inkl. Hosting-Abschnitt Cloudflare)
+   - [x] Eigene 404-Seite
    - [x] Mobile Navigation mit Menü-Schaltfläche
    - [x] Feiertage (Baden-Württemberg) im Öffnungsstatus und bei „Heute im Regal“
    - [x] Sondertage: Heiligabend und Silvester wie samstags
@@ -41,10 +42,14 @@ Stand: 02.12.2026
    - [x] Unit-Tests mit Vitest für Datums-, Feiertags- und Öffnungslogik, in CI eingebunden
    - [ ] Später optional: eigenes Mini-Admin
 5. **Go-live**
-   - [ ] Hosting wählen (Netlify / Cloudflare Pages / deutscher Webhoster)
-   - [ ] Deployment aus GitHub einrichten
-   - [ ] 301-Weiterleitungen der alten URLs in der Hosting-Konfiguration
-   - [ ] Falls Content-Security-Policy: Hash für das Inline-Theme-Skript erlauben
+   - [x] Hosting gewählt: Cloudflare Workers (Static Assets), Konfiguration in `wrangler.jsonc`
+   - [ ] Cloudflare-Konto anlegen und Workers Builds mit GitHub verbinden (Entwickler); erster Build prüft Node 26
+   - [ ] Klären, ob der Telekom-Tarif fremde Nameserver erlaubt (Voraussetzung für die eigene Domain bei Workers)
+   - [x] 301-Weiterleitungen der alten URLs (`public/_redirects`)
+   - [x] Sicherheits- und Cache-Header (`public/_headers`), Content-Security-Policy über Astro
+   - [ ] Weiterleitungen und Header auf der Vorschau-URL prüfen
+   - [ ] Nameserver zu Cloudflare umziehen, vorher alle DNS-Einträge der Telekom übernehmen
+   - [ ] Weiterleitung `baeckereifuerll.de` → `www.baeckereifuerll.de` (Cloudflare-Regel)
    - [ ] DNS umstellen, HTTPS prüfen
    - [ ] Google-Unternehmensprofil prüfen, Telekom-Baukasten kündigen
 
@@ -56,4 +61,5 @@ Stand: 02.12.2026
 | `ci/build-check` | GitHub-Actions-Workflow für den Build | [PR #2](https://github.com/SirPatschiii/baeckerei-fuerll/pull/2) gemergt |
 | `feature/content-pages` | Sortiment, Allergien, Über uns, Impressum, Datenschutz, mobiles Menü | [PR #3](https://github.com/SirPatschiii/baeckerei-fuerll/pull/3) gemergt |
 | `feature/public-holidays` | Feiertage BW, Sondertage Heiligabend/Silvester, Vitest | [PR #4](https://github.com/SirPatschiii/baeckerei-fuerll/pull/4) gemergt |
-| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode, Umschalter | PR folgt |
+| `feature/theming` | Logo, Favicon, Farben nach Logo, Darkmode, Umschalter | [PR #5](https://github.com/SirPatschiii/baeckerei-fuerll/pull/5) gemergt |
+| `feature/cloudflare-workers` | Hosting-Konfiguration (Workers), CSP, 404, Datenschutz-Hosting, launch.json | in Arbeit |

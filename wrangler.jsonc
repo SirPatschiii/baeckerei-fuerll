@@ -1,0 +1,13 @@
+// Cloudflare-Workers-Konfiguration: rein statische Website ohne eigenen Worker-Code (kein "main").
+// Ausgeliefert wird der Astro-Build aus dist/; Weiterleitungen und Header stehen in public/_redirects und public/_headers.
+{
+  "name": "baeckerei-fuerll",
+  "compatibility_date": "2026-12-02",
+  "assets": {
+    "directory": "./dist",
+    // /brotkalender liefert brotkalender.html aus; /brotkalender.html und /brotkalender/ leiten auf /brotkalender um.
+    "html_handling": "auto-trailing-slash",
+    // Unbekannte Adressen bekommen die eigene 404-Seite (dist/404.html) mit Status 404.
+    "not_found_handling": "404-page"
+  }
+}

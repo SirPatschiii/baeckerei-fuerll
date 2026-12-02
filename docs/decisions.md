@@ -150,3 +150,39 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 **Achtung Hosting:** Wird später eine Content-Security-Policy gesetzt (z. B. über `_headers` bei Cloudflare Pages), muss das Inline-Skript per Hash erlaubt werden.
 
+## 2026-12-02 – Hosting bei Cloudflare: Konfiguration im Repo
+
+**Entscheidung:** Gehostet wird bei Cloudflare. Die hosting-spezifische Konfiguration liegt als Dateien in `public/` und landet mit dem Build in `dist/`:
+- `_redirects`: 301-Weiterleitungen der alten Baukasten-URLs (`/Home`, `/Aktuell` → `/sortiment`, `/Allergien-und-Co`, `/Brotkalender`, `/ImpressumDatenschutzerklaerung` → `/impressum`) inkl. der alten Mobil-Varianten (`/Brotkalender/mobile/` usw.) per Platzhalter-Regel. Cloudflare vergleicht Pfade mit Groß-/Kleinschreibung, `/Brotkalender` und `/brotkalender` kollidieren also nicht.
+- `_headers`: HSTS (1 Jahr, bewusst ohne `includeSubDomains`, solange unklar ist, welche Subdomains bei der Telekom noch genutzt werden), `nosniff`, Referrer-Policy, Permissions-Policy, Schutz vor Einbetten in fremde Seiten (`frame-ancestors 'none'`, `X-Frame-Options`), ein Jahr Cache für `/_astro/*`, `noindex` für `*.workers.dev`.
+- Eigene 404-Seite (`src/pages/404.astro`).
+
+**Hinweis aus der Cloudflare-Doku (02.12.2026):** Für neue Astro-Projekte empfiehlt Cloudflare inzwischen **Workers mit Static Assets** statt Pages. `_redirects` und `_headers` funktionieren in beiden gleich; statische Anfragen sind in beiden kostenlos. Workers braucht zusätzlich eine `wrangler.jsonc`, Pages nicht. Entscheidung siehe „Cloudflare Workers statt Pages“.
+
+## 2026-12-02 – Content-Security-Policy über Astro
+
+**Entscheidung:** Die CSP erzeugt Astro selbst (`security.csp` in `astro.config.mjs`) als `<meta>`-Element pro Seite, mit Hashes aller Skripte und Styles, die sich bei jedem Build automatisch aktualisieren. Weitere Direktiven (`default-src 'self'` usw.) stehen in der Konfiguration. `frame-ancestors` ist per `<meta>` nicht möglich und steht deshalb in `_headers`.
+
+**Theme-Skript:** Astro hasht `is:inline`-Skripte nicht. Das Skript für die Hell/Dunkel-Wahl steht deshalb als Text im Frontmatter von `BaseLayout.astro`; sein SHA-256-Hash wird beim Build berechnet und per `Astro.csp.insertScriptHash` eingetragen.
+
+**Begründung:** Von Hand gepflegte Hashes in `_headers` würden bei jeder Skriptänderung brechen.
+
+**Hinweis:** Die CSP greift nicht im Dev-Server, nur im Build (`npm run build` + `npm run preview`). Externe Skripte, Styles, Bilder oder iframes (z. B. eine eingebettete Karte) müssten in `astro.config.mjs` freigegeben werden.
+
+## 2026-12-02 – Cloudflare Workers (Static Assets) statt Pages
+
+**Entscheidung (Entwickler):** Hosting über Cloudflare Workers mit Static Assets, Deployment über Workers Builds aus GitHub. Konfiguration in `wrangler.jsonc`: kein Worker-Code (`main` fehlt), `assets.directory: ./dist`, `html_handling: auto-trailing-slash` (passt zu `build.format: 'file'`: `/brotkalender` liefert `brotkalender.html`), `not_found_handling: 404-page`.
+
+**Begründung:** Cloudflare empfiehlt Workers für neue Astro-Projekte, neue Funktionen kommen dort; statische Anfragen sind kostenlos. Ausbaufähig, falls später ein Mini-Admin oder Formular eigenen Code braucht.
+
+**Konsequenzen:**
+- Die Domain muss bei Cloudflare verwaltet werden (Nameserver von der Telekom zu Cloudflare umstellen; Registrierung kann bei der Telekom bleiben). Vor dem Umzug alle bestehenden DNS-Einträge der Telekom übernehmen. Ob der Telekom-Tarif fremde Nameserver erlaubt, prüft der Entwickler.
+- Die Weiterleitung `baeckereifuerll.de` → `www.baeckereifuerll.de` wird eine Cloudflare-Regel.
+- Vorschau-URLs (`*.workers.dev`) bekommen `noindex` nicht automatisch – steht in `_headers`.
+- `/seite.html` wird mit 307 (nicht 301) auf `/seite` umgeleitet; unkritisch, da intern nur Adressen ohne Endung verlinkt sind und jede Seite ein Canonical-Tag hat.
+- Wrangler ist bewusst keine Projekt-Abhängigkeit: Workers Builds ruft `npx wrangler deploy` auf.
+
+## 2026-12-02 – launch.json im Repository
+
+**Entscheidung:** Die Startkonfiguration für die Browser-Vorschau der Claude-Desktop-App liegt in `.claude/launch.json` im Repo (versioniert), nicht mehr im übergeordneten Ordner `Development\Web`. Sitzungen werden direkt im Repo-Ordner gestartet. `.claude/settings.local.json` ist in `.gitignore`.
+
