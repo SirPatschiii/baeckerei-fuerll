@@ -32,7 +32,7 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 ## 2026-12-01 – Gestaltung
 
-**Entscheidung:** Mobile-first. Farben aus dem bestehenden Logo: Aubergine (`#5a1e4b`) und Weizengold (`#c99a3f`) auf warmem Creme (`#fbf6ee`) statt des alten schwarzen Hintergrunds. Schriften: Fraunces (Überschriften), Source Sans 3 (Text). Plain CSS mit Custom Properties, kein Tailwind.
+**Entscheidung:** Mobile-first. Farben aus dem bestehenden Logo: Aubergine (`#5a1e4b`) und Weizengold (`#c99a3f`) auf warmem Creme (`#fbf6ee`) statt des alten schwarzen Hintergrunds. *Überholt durch „Theming nach Logo“ (02.12.2026).* Schriften: Fraunces (Überschriften), Source Sans 3 (Text). Plain CSS mit Custom Properties, kein Tailwind.
 
 ## 2026-12-01 – Modell für den Brotkalender
 
@@ -115,3 +115,14 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 **Annahmen, offen:** Ob bei Heiligabend/Silvester am Sonntag doch geöffnet ist, und ob der Brotkalender an diesen Tagen dem Wochentag oder dem Samstag folgt („Heute im Regal“ zeigt derzeit das Angebot des tatsächlichen Wochentags).
 
 **Später:** Einmalige Ausnahmen (Betriebsurlaub, Brückentage) als Datumsbereiche ergänzen.
+
+## 2026-12-02 – Theming nach Logo, Favicon
+
+**Entscheidung:** Farben direkt aus dem Logo (Datei von 2005, nur als JPG vorhanden) gemessen: Aubergine `#6a0040`, Bernstein `#fcb40f`, Weizenbraun `#b45a06`. Weißer Grund statt Creme (passte laut Entwickler nicht zum Logo), gedämpfte Abschnitte in leichtem Aubergine-Ton (`#f8f3f6`). Kopfzeile zeigt das breite Logo mit Bernstein-Linie, Rabatt-Band in Bernstein mit Aubergine-Schrift, Fußzeile Aubergine mit Bernstein-Links, Startseiten-Hero mit quadratischem Logo (nur Desktop).
+
+**Farb-Tokens:** Komponenten verwenden ausschließlich semantische Variablen (`--colour-bg`, `--colour-primary`, `--colour-on-accent`, `--colour-logo-plate` …) aus `src/styles/global.css`, keine festen Farbwerte. So muss der geplante Darkmode nur die Tokens überschreiben.
+
+**Logo:** Originale in `src/assets/logo/source/`; daraus freigestellte PNGs (Weiß → transparent mit weichem Übergang, zugeschnitten), ausgeliefert über Astro `<Image>` als WebP. Auf dunklem Grund ist das Logo nicht lesbar, daher Token `--colour-logo-plate` für eine helle Unterlage. Ein Vektor-Logo (SVG) wäre weiterhin wünschenswert.
+
+**Favicon:** `public/favicon.svg` von Hand aus dem Logo abgeleitet (schräges Bernstein-Band, kursives „F“, Schwung), dazu `favicon.ico` (32 px), `apple-touch-icon.png` (180 px) und `icon-192/512.png` auf weißem Grund. `theme-color` `#6a0040`.
+

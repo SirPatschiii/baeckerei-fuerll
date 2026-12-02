@@ -1,17 +1,18 @@
 ---
-// Kopfzeile mit Wortmarke und Hauptnavigation.
+// Kopfzeile mit Logo und Hauptnavigation.
 // Auf schmalen Bildschirmen klappt die Navigation über eine Menü-Schaltfläche auf.
 // Ohne JavaScript bleibt die Navigation immer sichtbar (die Schaltfläche wird dann nicht angezeigt).
+import { Image } from 'astro:assets';
 import { navigation, site } from '../config/site';
+import logoWide from '../assets/logo/logo-wide.png';
 
 const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
 ---
 
 <header class="site-header" data-site-header>
   <div class="container site-header__inner">
-    <a class="wordmark" href="/" aria-label={`${site.name} – zur Startseite`}>
-      <span class="wordmark__small">Bäckerei · Konditorei</span>
-      <span class="wordmark__name">Fürll</span>
+    <a class="logo" href="/" aria-label={`${site.name} – zur Startseite`}>
+      <Image src={logoWide} alt="" height={64} densities={[1, 2, 3]} loading="eager" fetchpriority="high" />
     </a>
     <button class="menu-button" type="button" aria-expanded="false" aria-controls="hauptnavigation" hidden data-menu-button>
       <span class="menu-button__icon" aria-hidden="true"></span>
@@ -66,9 +67,9 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     position: sticky;
     top: 0;
     z-index: 50;
-    background: rgb(251 246 238 / 0.95);
+    background: var(--colour-header-bg);
     backdrop-filter: blur(8px);
-    border-bottom: 1px solid var(--colour-crust);
+    border-bottom: 3px solid var(--colour-accent);
   }
 
   .site-header__inner {
@@ -80,27 +81,23 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     padding-block: 0.6rem;
   }
 
-  .wordmark {
-    display: flex;
-    flex-direction: column;
-    line-height: 1;
-    text-decoration: none;
-    color: var(--colour-aubergine);
+  /* Logo; im Darkmode liegt es auf einer hellen Fläche, da Aubergine auf Dunkel nicht lesbar ist. */
+  .logo {
+    display: block;
+    padding: 0.2rem 0.35rem;
+    border-radius: 0.5rem;
+    background: var(--colour-logo-plate);
   }
 
-  .wordmark__small {
-    font-size: 0.7rem;
-    font-weight: 700;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
-    color: var(--colour-gold);
+  .logo img {
+    height: 3.5rem;
+    width: auto;
   }
 
-  .wordmark__name {
-    font-family: var(--font-heading);
-    font-size: 1.9rem;
-    font-weight: 700;
-    font-style: italic;
+  @media (min-width: 60rem) {
+    .logo img {
+      height: 4rem;
+    }
   }
 
   .nav {
@@ -123,8 +120,8 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
 
   .nav a:hover,
   .nav a[aria-current='page'] {
-    background: var(--colour-crust);
-    color: var(--colour-aubergine-dark);
+    background: var(--colour-hover);
+    color: var(--colour-primary-strong);
   }
 
   .menu-button {
@@ -132,10 +129,10 @@ const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
     align-items: center;
     gap: 0.5rem;
     padding: 0.5rem 0.9rem;
-    border: 2px solid var(--colour-aubergine);
+    border: 2px solid var(--colour-primary);
     border-radius: 999px;
     background: transparent;
-    color: var(--colour-aubergine);
+    color: var(--colour-primary);
     font: inherit;
     font-weight: 700;
     cursor: pointer;

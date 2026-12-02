@@ -1,26 +1,47 @@
-/* Globale Gestaltung: Farben aus dem Logo (Aubergine und Weizengold) auf warmem, hellem Grund. */
+/* Globale Gestaltung: Farben aus dem Logo (Aubergine, Bernstein-Gelb, Weizenbraun) auf weißem Grund. */
 
 @import '@fontsource-variable/fraunces';
 @import '@fontsource-variable/source-sans-3';
 
 :root {
-  --colour-aubergine: #5a1e4b;
-  --colour-aubergine-dark: #3f1334;
-  --colour-gold: #c99a3f;
-  --colour-gold-light: #f3e2bd;
-  --colour-cream: #fbf6ee;
-  --colour-crust: #efe4d2;
-  --colour-text: #2e2228;
-  --colour-text-muted: #6b5a62;
+  /* Markenfarben, gemessen am Logo. */
+  --brand-aubergine: #6a0040;
+  --brand-aubergine-deep: #4a002c;
+  --brand-amber: #fcb40f;
+  --brand-wheat: #b45a06;
+
+  /* Semantische Farben: Komponenten verwenden nur diese, damit ein Darkmode nur hier ansetzen muss. */
+  --colour-bg: #ffffff;
+  --colour-bg-muted: #f8f3f6;
   --colour-surface: #ffffff;
+  --colour-border: #eadde5;
+  --colour-hover: #f3e8ee;
+  --colour-text: #2b1a24;
+  --colour-text-muted: #66525e;
+  --colour-heading: var(--brand-aubergine-deep);
+  --colour-primary: var(--brand-aubergine);
+  --colour-primary-strong: var(--brand-aubergine-deep);
+  --colour-on-primary: #ffffff;
+  --colour-accent: var(--brand-amber);
+  --colour-accent-soft: #fff0c7;
+  --colour-on-accent: var(--brand-aubergine-deep);
+  --colour-eyebrow: #9a4a00;
+  --colour-header-bg: rgb(255 255 255 / 0.96);
+  --colour-footer-bg: var(--brand-aubergine);
+  --colour-footer-text: #f6e9f0;
+  --colour-footer-link: var(--brand-amber);
+  --colour-info: #2f5ea8;
+  --colour-info-soft: #e8eef8;
   --colour-open: #2f7a4a;
   --colour-closed: #a33b3b;
+  --colour-logo-plate: transparent;
+  --colour-focus: var(--brand-aubergine);
 
   --font-heading: 'Fraunces Variable', Georgia, serif;
   --font-body: 'Source Sans 3 Variable', system-ui, sans-serif;
 
   --radius: 0.9rem;
-  --shadow: 0 1px 2px rgb(46 34 40 / 0.06), 0 6px 20px rgb(46 34 40 / 0.07);
+  --shadow: 0 1px 2px rgb(74 0 44 / 0.06), 0 6px 20px rgb(74 0 44 / 0.08);
   --content-width: 72rem;
   --space-section: clamp(3rem, 8vw, 5.5rem);
 }
@@ -43,7 +64,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.6;
   color: var(--colour-text);
-  background: var(--colour-cream);
+  background: var(--colour-bg);
 }
 
 h1,
@@ -51,7 +72,7 @@ h2,
 h3 {
   font-family: var(--font-heading);
   line-height: 1.15;
-  color: var(--colour-aubergine-dark);
+  color: var(--colour-heading);
   margin: 0 0 0.6em;
   font-weight: 600;
   /* Lange deutsche Wörter (z. B. "Datenschutzerklärung") auf schmalen Bildschirmen trennen. */
@@ -76,16 +97,16 @@ p {
 }
 
 a {
-  color: var(--colour-aubergine);
+  color: var(--colour-primary);
   text-underline-offset: 0.18em;
 }
 
 a:hover {
-  color: var(--colour-aubergine-dark);
+  color: var(--colour-primary-strong);
 }
 
 :focus-visible {
-  outline: 3px solid var(--colour-gold);
+  outline: 3px solid var(--colour-focus);
   outline-offset: 2px;
 }
 
@@ -104,8 +125,8 @@ img {
   padding-block: var(--space-section);
 }
 
-.section--crust {
-  background: var(--colour-crust);
+.section--muted {
+  background: var(--colour-bg-muted);
 }
 
 .eyebrow {
@@ -113,7 +134,7 @@ img {
   font-weight: 700;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--colour-gold);
+  color: var(--colour-eyebrow);
   margin-bottom: 0.5rem;
 }
 
@@ -131,26 +152,26 @@ img {
   border-radius: 999px;
   font-weight: 700;
   text-decoration: none;
-  background: var(--colour-aubergine);
-  color: #fff;
-  border: 2px solid var(--colour-aubergine);
+  background: var(--colour-primary);
+  color: var(--colour-on-primary);
+  border: 2px solid var(--colour-primary);
   transition: background 0.15s ease, color 0.15s ease;
 }
 
 .button:hover {
-  background: var(--colour-aubergine-dark);
-  border-color: var(--colour-aubergine-dark);
-  color: #fff;
+  background: var(--colour-primary-strong);
+  border-color: var(--colour-primary-strong);
+  color: var(--colour-on-primary);
 }
 
 .button--ghost {
   background: transparent;
-  color: var(--colour-aubergine);
+  color: var(--colour-primary);
 }
 
 .button--ghost:hover {
-  background: var(--colour-aubergine);
-  color: #fff;
+  background: var(--colour-primary);
+  color: var(--colour-on-primary);
 }
 
 .card {
@@ -207,7 +228,7 @@ img {
 }
 
 .prose li::marker {
-  color: var(--colour-gold);
+  color: var(--colour-accent);
 }
 
 .visually-hidden {
