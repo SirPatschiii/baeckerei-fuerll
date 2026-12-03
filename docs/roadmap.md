@@ -30,7 +30,8 @@ Stand: 02.12.2026 (abends)
    - [x] Seite Über uns (Handwerk, Regionalität, Nachhaltigkeit)
    - [ ] Eigene Seite bzw. Archiv für Neuigkeiten
    - [x] Impressum und Datenschutz (inkl. Hosting-Abschnitt Cloudflare)
-   - [x] Eigene 404-Seite
+   - [x] Eigene 404-Seite (mit noindex)
+   - [x] Canonical-Adressen und `og:url` ohne `.html`
    - [x] Mobile Navigation mit Menü-Schaltfläche
    - [x] Feiertage (Baden-Württemberg) im Öffnungsstatus und bei „Heute im Regal“
    - [x] Sondertage: Heiligabend und Silvester wie samstags

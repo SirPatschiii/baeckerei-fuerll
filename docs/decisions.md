@@ -189,3 +189,13 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 
 **Entscheidung:** Die Startkonfiguration für die Browser-Vorschau der Claude-Desktop-App liegt in `.claude/launch.json` im Repo (versioniert), nicht mehr im übergeordneten Ordner `Development\Web`. Sitzungen werden direkt im Repo-Ordner gestartet. `.claude/settings.local.json` ist in `.gitignore`.
 
+## 2026-12-03 – Canonical-Adressen ohne .html, Fehlerseite mit noindex
+
+**Problem:** Mit `build.format: 'file'` liefert `Astro.url.pathname` im Build `/brotkalender.html` bzw. `/index.html`. Canonical-Tag und `og:url` zeigten dadurch auf Adressen, die Cloudflare per 307 weiterleitet; die Startseite hatte `/index.html` als Canonical, und „Start“ wurde in der Navigation im Build nicht als aktuelle Seite markiert.
+
+**Lösung:** `toPublicPath()` in `src/lib/page-path.ts` (getestet) wandelt den Pfad in die öffentliche Adresse um (`/brotkalender`, `/`); genutzt in `BaseLayout.astro` (Canonical, `og:url`) und `SiteHeader.astro` (`aria-current`).
+
+**Fehlerseite:** `BaseLayout` hat die Option `noindex` (setzt `<meta name="robots" content="noindex">` statt Canonical); die 404-Seite nutzt sie, da `/404` direkt aufgerufen mit Status 200 ausgeliefert wird.
+
+**Beobachtung:** Cloudflare wendet `_headers` nicht auf die Antwort der 404-Seite (`not_found_handling`) an. Unkritisch: Die Seite ist statisch und hat ihre CSP als `<meta>`-Element.
+
