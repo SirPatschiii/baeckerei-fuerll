@@ -11,6 +11,11 @@ export default defineConfig({
   build: {
     format: 'file',
   },
+  // Kein Syntax-Highlighting: Die Inhalte enthalten keinen Code, und Shiki (Standard) setzt
+  // Inline-Styles, die mit der Content-Security-Policy nicht vereinbar sind.
+  markdown: {
+    syntaxHighlight: false,
+  },
   // Content-Security-Policy als <meta>-Element; Astro berechnet die Hashes der Skripte und Styles bei jedem Build.
   security: {
     csp: {

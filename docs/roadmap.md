@@ -43,7 +43,8 @@ Stand: 02.12.2026 (abends)
    - [ ] Später optional: eigenes Mini-Admin
 5. **Go-live**
    - [x] Hosting gewählt: Cloudflare Workers (Static Assets), Konfiguration in `wrangler.jsonc`
-   - [ ] Cloudflare-Konto anlegen und Workers Builds mit GitHub verbinden (Entwickler); erster Build prüft Node 26
+   - [x] Cloudflare-Konto angelegt, Workers Builds mit GitHub verbunden; Node 26 funktioniert
+   - [ ] Nach dem Merge: automatisch angelegten KV-Namespace `SESSION` im Cloudflare-Konto löschen (Überbleibsel des ersten Produktions-Builds)
    - [ ] Klären, ob der Telekom-Tarif fremde Nameserver erlaubt (Voraussetzung für die eigene Domain bei Workers)
    - [x] 301-Weiterleitungen der alten URLs (`public/_redirects`)
    - [x] Sicherheits- und Cache-Header (`public/_headers`), Content-Security-Policy über Astro

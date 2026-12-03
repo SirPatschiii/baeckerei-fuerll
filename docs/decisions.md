@@ -180,7 +180,10 @@ Neue Einträge unten anhängen. Format: Datum, Entscheidung, Begründung, ggf. v
 - Die Weiterleitung `baeckereifuerll.de` → `www.baeckereifuerll.de` wird eine Cloudflare-Regel.
 - Vorschau-URLs (`*.workers.dev`) bekommen `noindex` nicht automatisch – steht in `_headers`.
 - `/seite.html` wird mit 307 (nicht 301) auf `/seite` umgeleitet; unkritisch, da intern nur Adressen ohne Endung verlinkt sind und jede Seite ein Canonical-Tag hat.
-- Wrangler ist bewusst keine Projekt-Abhängigkeit: Workers Builds ruft `npx wrangler deploy` auf.
+- Wrangler ist bewusst keine Projekt-Abhängigkeit: Workers Builds ruft `npx wrangler deploy` (Produktion, `main`) bzw. `npx wrangler preview` (andere Branches) auf.
+- `wrangler preview` verlangt einen – auch leeren – `previews`-Block in `wrangler.jsonc` (erster Vorschau-Build am 03.12.2026 daran gescheitert). `workers_dev` und `preview_urls` stehen ausdrücklich auf `true`.
+- Ohne `wrangler.jsonc` richtet Wrangler das Projekt beim Deploy selbst ein (Astro-Cloudflare-Adapter, KV- und Images-Bindings). So geschehen beim ersten Produktions-Build, als `main` die Datei noch nicht hatte – nur im Build-Container, nicht im Repo.
+- Markdown-Syntax-Highlighting ist abgeschaltet (`markdown.syntaxHighlight: false`): Shiki setzt Inline-Styles, die die CSP blockieren würde; die Inhalte enthalten keinen Code.
 
 ## 2026-12-02 – launch.json im Repository
 
