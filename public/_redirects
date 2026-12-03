@@ -1,0 +1,18 @@
+# Dauerhafte Weiterleitungen (301) von den alten Telekom-Baukasten-URLs auf die neuen Seiten.
+# Gilt für Cloudflare Workers (Static Assets, siehe wrangler.jsonc). Pfade werden mit Groß-/Kleinschreibung verglichen,
+# daher kollidiert /Brotkalender nicht mit /brotkalender.
+# Reihenfolge: zuerst feste Pfade, danach Platzhalter-Regeln (/*) für die alten Mobil-Varianten
+# wie /Brotkalender/mobile/. Die erste passende Regel gewinnt.
+
+/Home                              /              301
+/Aktuell                           /sortiment     301
+/Allergien-und-Co                  /allergien     301
+/Brotkalender                      /brotkalender  301
+/ImpressumDatenschutzerklaerung    /impressum     301
+
+/Home/*                            /              301
+/Aktuell/*                         /sortiment     301
+/Allergien-und-Co/*                /allergien     301
+/Brotkalender/*                    /brotkalender  301
+/ImpressumDatenschutzerklaerung/*  /impressum     301
+/mobile/*                          /              301

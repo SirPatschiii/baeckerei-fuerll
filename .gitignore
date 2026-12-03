@@ -18,3 +18,9 @@ npm-debug.log*
 .idea/
 .DS_Store
 Thumbs.db
+
+# Lokale Claude-Code-Einstellungen (launch.json wird bewusst versioniert)
+.claude/settings.local.json
+
+# Wrangler (Cloudflare) lokal
+.wrangler/

@@ -5,9 +5,10 @@
 import { Image } from 'astro:assets';
 import ThemeToggle from './ThemeToggle.astro';
 import { navigation, site } from '../config/site';
+import { toPublicPath } from '../lib/page-path';
 import logoWide from '../assets/logo/logo-wide.png';
 
-const currentPath = Astro.url.pathname.replace(/\.html$/, '') || '/';
+const currentPath = toPublicPath(Astro.url.pathname);
 ---
 
 <header class="site-header" data-site-header>

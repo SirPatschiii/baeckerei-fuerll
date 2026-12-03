@@ -31,7 +31,9 @@ Technische Hinweise und Stolperfallen, die man sonst nur durch Ausprobieren wied
 ## Lokale Vorschau
 
 - `npm run dev` → http://localhost:4321
-- Für die Browser-Vorschau in der Claude-Desktop-App liegt die Startkonfiguration **außerhalb** des Repos unter `Web\.claude\launch.json` (startet `npm --prefix baeckerei-fuerll run dev`). Die App meldet ggf. einen anderen Port, Astro läuft trotzdem auf 4321.
+- `npm run build` + `npm run preview` → Vorschau des echten Builds. Nur hier greift die Content-Security-Policy (im Dev-Server nicht); CSP-Verstöße erscheinen in der Browser-Konsole. In `.claude/launch.json` als `astro-preview` (Port 4323).
+- `_redirects` und `_headers` wirken erst bei Cloudflare, nicht in der lokalen Vorschau. Lokal testen ginge mit `npx wrangler dev` nach dem Build (lädt Wrangler beim ersten Aufruf herunter).
+- Für die Browser-Vorschau in der Claude-Desktop-App liegt die Startkonfiguration in `.claude/launch.json` im Repo (`astro-dev`, `astro-preview`). Sitzungen dafür im Repo-Ordner starten. Die App meldet ggf. einen anderen Port, Astro läuft trotzdem auf 4321.
 
 ## Konventionen (aus CLAUDE.md)
 

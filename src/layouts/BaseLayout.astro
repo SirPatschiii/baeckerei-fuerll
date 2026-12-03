@@ -4,16 +4,25 @@ import '../styles/global.css';
 import SiteHeader from '../components/SiteHeader.astro';
 import SiteFooter from '../components/SiteFooter.astro';
 import { site } from '../config/site';
+import { toPublicPath } from '../lib/page-path';
 import { themeStorageKey } from '../lib/theme';
 
 interface Props {
   title?: string;
   description?: string;
+  /** Seite von Suchmaschinen ausschließen (z. B. Fehlerseite); entfällt dann auch das Canonical-Tag. */
+  noindex?: boolean;
 }
 
-const { title, description = site.description } = Astro.props;
+const { title, description = site.description, noindex = false } = Astro.props;
 const pageTitle = title ? `${title} | ${site.name}` : `${site.name} – Hüffenhardt & Haßmersheim`;
-const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
+const canonicalUrl = new URL(toPublicPath(Astro.url.pathname), Astro.site);
+
+// Inline-Skript für die gespeicherte Hell/Dunkel-Wahl. Astro hasht is:inline-Skripte nicht selbst,
+// daher wird der Hash hier beim Build berechnet und in die Content-Security-Policy eingetragen.
+const themeInitScript = `try{const t=localStorage.getItem(${JSON.stringify(themeStorageKey)});if(t==='light'||t==='dark'){document.documentElement.dataset.theme=t}}catch{}`;
+const themeInitDigest = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(themeInitScript));
+Astro.csp?.insertScriptHash(`sha256-${btoa(String.fromCharCode(...new Uint8Array(themeInitDigest)))}`);
 ---
 
 <!doctype html>
@@ -21,20 +30,11 @@ const canonicalUrl = new URL(Astro.url.pathname, Astro.site);
   <head>
     <meta charset="utf-8" />
     <!-- Gespeicherte Hell/Dunkel-Wahl vor dem ersten Zeichnen setzen, damit nichts aufblitzt. -->
-    <script is:inline define:vars={{ themeStorageKey }}>
-      try {
-        const theme = localStorage.getItem(themeStorageKey);
-        if (theme === 'light' || theme === 'dark') {
-          document.documentElement.dataset.theme = theme;
-        }
-      } catch {
-        // Kein Zugriff auf localStorage: Website folgt der Systemeinstellung.
-      }
-    </script>
+    <script is:inline set:html={themeInitScript} />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{pageTitle}</title>
     <meta name="description" content={description} />
-    <link rel="canonical" href={canonicalUrl} />
+    {noindex ? <meta name="robots" content="noindex" /> : <link rel="canonical" href={canonicalUrl} />}
     <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />

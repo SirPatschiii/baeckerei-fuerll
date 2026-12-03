@@ -1,0 +1,21 @@
+# HTTP-Header für Cloudflare Workers (Static Assets, siehe wrangler.jsonc).
+# Die Content-Security-Policy setzt Astro als <meta>-Element (security.csp in astro.config.mjs),
+# weil sich die Skript-Hashes mit jedem Build ändern. frame-ancestors geht nur per Header, daher hier.
+# Achtung: Header mehrerer passender Regeln werden mit Komma verbunden – Cache-Control nur in einer Regel setzen.
+
+/*
+  Strict-Transport-Security: max-age=31536000
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
+  Content-Security-Policy: frame-ancestors 'none'
+  X-Frame-Options: DENY
+
+# Von Astro erzeugte Dateien tragen einen Hash im Namen und ändern sich nie: ein Jahr zwischenspeichern.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Vorschau- und Test-Adressen (*.workers.dev) nicht von Suchmaschinen indexieren lassen;
+# anders als bei Pages setzt Cloudflare das bei Workers nicht automatisch.
+https://:worker.:account.workers.dev/*
+  X-Robots-Tag: noindex
